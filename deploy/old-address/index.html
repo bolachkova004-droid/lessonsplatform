@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Iris School переехала</title>
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;background:#f6f4fa;color:#2b2540;margin:0;padding:16px;min-height:100vh;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
+.card{background:#fff;border-radius:16px;padding:24px;max-width:420px;width:100%;box-sizing:border-box;box-shadow:0 4px 24px rgba(43,37,64,.1);text-align:center}
+h1{font-size:22px;margin:0 0 12px}p{line-height:1.5;margin:0 0 16px}
+button{font:inherit;font-weight:600;background:#6b4fbb;color:#fff;border:0;border-radius:12px;padding:14px 20px;width:100%;cursor:pointer}
+button[disabled]{opacity:.6}a{color:#6b4fbb}
+#card{display:none}
+</style>
+</head>
+<body>
+<noscript><p>Iris School переехала: <a href="https://www.ira-iris.ru/platform/">www.ira-iris.ru</a></p></noscript>
+<div class="card" id="card">
+  <h1>Iris School переехала</h1>
+  <p id="text">Новый адрес — www.ira-iris.ru. Нажмите кнопку: ваши ответы и прогресс перейдут вместе с вами.</p>
+  <button id="go" type="button">Перейти и сохранить мои ответы</button>
+  <p id="alt" style="display:none;margin:16px 0 0"></p>
+</div>
+<script>
+/* Plain ES5 on purpose: this is the first thing old tablets see.
+   Browser data belongs to the address, so it is handed to the new address by a message between two open windows.
+   The data here is left in place in case something goes wrong. */
+(function () {
+  var NEW = 'https://www.ira-iris.ru';
+  var MOVED = 'iris-moved-v1';
+  var tail = location.search + location.hash;
+  var target = NEW + '/platform/' + tail;
+  var data = {}, count = 0;
+
+  try {
+    if (localStorage.getItem(MOVED)) { location.replace(target); return; }
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k && k.indexOf('iris-') === 0) { data[k] = localStorage.getItem(k); count++; }
+    }
+  } catch (e) { location.replace(target); return; }
+
+  if (!count) { location.replace(target); return; }
+
+  var card = document.getElementById('card'), text = document.getElementById('text');
+  var go = document.getElementById('go'), alt = document.getElementById('alt');
+  card.style.display = 'block';
+
+  function offerPlainLink(message) {
+    text.textContent = message;
+    go.disabled = false;
+    alt.style.display = 'block';
+    alt.textContent = '';
+    var a = document.createElement('a');
+    a.href = target;
+    a.textContent = 'Перейти без переноса данных';
+    alt.appendChild(a);
+  }
+
+  go.addEventListener('click', function () {
+    go.disabled = true;
+    alt.style.display = 'none';
+    var win = window.open(NEW + '/migrate.html' + tail, '_blank');
+    if (!win) { offerPlainLink('Браузер не открыл новую вкладку. Разрешите всплывающие окна и нажмите кнопку ещё раз, или откройте ссылку в Chrome или Safari.'); return; }
+    var settled = false;
+    var timer = setTimeout(function () {
+      if (settled) return;
+      settled = true;
+      offerPlainLink('Не получилось связаться с новым адресом. Попробуйте ещё раз или откройте ссылку в Chrome или Safari.');
+    }, 20000);
+    function onMessage(e) {
+      if (e.origin !== NEW || e.source !== win || !e.data) return;
+      if (e.data.type === 'iris-migrate-ready') {
+        win.postMessage({type: 'iris-migrate', data: data}, NEW);
+      } else if (e.data.type === 'iris-migrate-done' && !settled) {
+        settled = true; clearTimeout(timer);
+        try { localStorage.setItem(MOVED, '1'); } catch (err) {}
+        window.removeEventListener('message', onMessage);
+        text.textContent = 'Готово! Iris School открылась в новой вкладке, эту можно закрыть.';
+        go.style.display = 'none';
+      } else if (e.data.type === 'iris-migrate-failed' && !settled) {
+        settled = true; clearTimeout(timer);
+        window.removeEventListener('message', onMessage);
+        offerPlainLink('Данные не удалось сохранить на новом адресе, здесь они не удалены. Напишите преподавателю.');
+      }
+    }
+    window.addEventListener('message', onMessage);
+  });
+})();
+</script>
+</body>
+</html>
