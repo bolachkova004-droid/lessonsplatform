@@ -58,6 +58,12 @@ HOOKS = [
     ("style-src 'self'", "style-src 'unsafe-inline';", "style-src 'self' 'unsafe-inline';"),
     # пока загрузчик открывает уроки и качает общий код, сообщение «платформа не запустилась» не показываем
     ('window.__irisReady || window.__irisBooting)', "if (window.__irisReady)", "if (window.__irisReady || window.__irisBooting)"),
+    # безопасность (проверка #87): роль преподавателя — только по ссылке преподавателя, а не из адреса страницы
+    ('/*iris-teacher-role*/', "join(lesson || '', room || '', key || '', t === 't' ? 'teacher' : 'student')",
+     "join(lesson || '', room || '', key || '', t === 't' && accessInfo && accessInfo.role === 'teacher' ? 'teacher' : 'student') /*iris-teacher-role*/"),
+    # безопасность (проверка #87): ответы от имени ученика без его подписи не принимаются
+    ('/*iris-signed-answers*/', "if (entry && typeof sub.m === 'string' && teacherSecret && sub.m !== await studentMac(await studentToken(teacherSecret, entry.id), sub.e + '|' + sub.l + '|' + sub.t))",
+     "if (entry && (typeof sub.m !== 'string' || !teacherSecret || sub.m !== await studentMac(await studentToken(teacherSecret, entry.id), sub.e + '|' + sub.l + '|' + sub.t))) /*iris-signed-answers*/"),
     ('Онлайн-перевод сейчас не отвечает', "'Перевод онлайн сейчас недоступен.'",
      "'Онлайн-перевод сейчас не отвечает. Впишите перевод сами — слово всё равно сохранится в словаре.'", 3),
 ]
