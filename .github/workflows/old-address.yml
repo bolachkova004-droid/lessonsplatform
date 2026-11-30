@@ -1,0 +1,40 @@
+# Старый адрес: https://bolachkova004-droid.github.io/lessonsplatform/ показывает страницу «Iris School переехала».
+# Кнопка на ней переносит ответы и прогресс из браузера ученика на www.ira-iris.ru (приёмная страница — migrate.html на сайте).
+# Страница одна (deploy/old-address/index.html): она же стоит вместо platform/index.html и 404.html, чтобы любая старая ссылка вела на неё.
+# Запуск: Actions → «Старый адрес (переезд)» → Run workflow. Нужно: Settings → Pages → Source: GitHub Actions.
+# Вернуть старый адрес как запасной (план Б): Settings → Pages → Source: Deploy from a branch → main → Save.
+name: Старый адрес (переезд)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Собрать заглушку
+        run: |
+          mkdir -p out/platform
+          for f in out/index.html out/platform/index.html out/404.html; do cp deploy/old-address/index.html "$f"; done
+          grep -q "var NEW = 'https://www.ira-iris.ru'" out/index.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
