@@ -7,4 +7,7 @@
 
 NEW = [
     {'id': 'darya', 'profile': 'darya', 'name': 'Дарья', 'initials': 'Д'},
+    # 30 ноября 2026: name — в списке учеников у преподавателя, greeting — как платформа обращается к ученику
+    {'id': 'irina', 'profile': 'irina', 'name': 'Ирина', 'initials': 'И'},
+    {'id': 'alexey', 'profile': 'alexey', 'name': 'Алексей (A1)', 'greeting': 'Алексей', 'initials': 'А'},
 ]
