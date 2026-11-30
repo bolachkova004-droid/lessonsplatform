@@ -102,7 +102,7 @@ def inject_lessons(s, lessons, vocab, extra_owners=()):
             full = {k: base[k] for k in ('name', 'greeting', 'initials') if k in base}
         else:
             st = new.get(d['owner'], {})
-            full = {'name': st.get('name', d['owner']), 'greeting': st.get('name', d['owner']), 'initials': st.get('initials', d['owner'][:1].upper())}
+            full = {'name': st.get('name', d['owner']), 'greeting': st.get('greeting', st.get('name', d['owner'])), 'initials': st.get('initials', d['owner'][:1].upper())}
         full.update(d)
         prev = [x for x in data if x['owner'] == d['owner']]
         pos = sealer._panes(s, {prev[-1]['id']}) if prev else []
