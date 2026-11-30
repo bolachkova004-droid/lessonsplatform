@@ -1,0 +1,66 @@
+# Собрать уроки: новые ученики (tools/data/students.py) и новые уроки (tools/lessons/l_*.py) попадают в страницы,
+# недостающие фразы записываются голосом платформы (Kokoro), уроки шифруются заново. Результат сохраняется в main
+# и сразу выкладывается на тестовый сайт. На www.ira-iris.ru — как обычно, кнопкой «Опубликовать на сайт».
+# Нужен секрет IRIS_SECRET (код преподавателя): Settings → Secrets and variables → Actions.
+# Запуск: вкладка Actions → «Собрать уроки» → Run workflow.
+name: Собрать уроки
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: build-lessons
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Голос платформы (Kokoro) и программы
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg espeak-ng >/dev/null
+          K="$RUNNER_TEMP/kokoro"; mkdir -p "$K"
+          python -m venv "$K/venv"
+          "$K/venv/bin/pip" -q install 'kokoro-onnx>=0.4,<0.5' soundfile numpy
+          pip -q install cryptography
+          base=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          curl -fsSL -o "$K/kokoro-v1.0.onnx" "$base/kokoro-v1.0.onnx"
+          curl -fsSL -o "$K/voices-v1.0.bin" "$base/voices-v1.0.bin"
+          ls -la "$K"
+
+      - name: Собрать уроки
+        env:
+          IRIS_SECRET: ${{ secrets.IRIS_SECRET }}
+        run: |
+          export IRIS_SECRET="$(printf '%s' "$IRIS_SECRET" | tr -d '\r\n\t ')"
+          test -n "$IRIS_SECRET" || { echo "Нет секрета IRIS_SECRET"; exit 1; }
+          python tools/apply.py --tts "$RUNNER_TEMP/kokoro"
+          # уроки в страницах должны быть зашифрованы
+          for f in platform/s-*.html; do grep -q 'iris-sealed' "$f" || { echo "$f: уроки не зашифрованы"; exit 1; }; done
+
+      - name: Сохранить в main
+        run: |
+          # та же подпись бота, что и в «Обновить код в страницах»
+          export GIT_AUTHOR_NAME="github-actions[bot]" GIT_COMMITTER_NAME="github-actions[bot]"
+          export EMAIL="$(grep -o '[^" ]*noreply[^" ]*' .github/workflows/refresh-code.yml | head -1)"
+          git add -A platform tools/data/ipa.json
+          if git diff --cached --quiet; then echo "Нечего обновлять"; exit 0; fi
+          git commit -q -m "Уроки собраны (tools/apply.py)"
+          git push
+          git diff --stat HEAD~1 | tail -3 >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Выложить на тестовый сайт
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run test-site.yml --ref main
