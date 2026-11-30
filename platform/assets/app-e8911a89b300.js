@@ -1824,7 +1824,7 @@
                 const [, lesson, room, key, t] = h.split('.');
                 if (session && session.room === room)
                     return;
-                join(lesson || '', room || '', key || '', t === 't' ? 'teacher' : 'student').then(ok => { if (!ok)
+                join(lesson || '', room || '', key || '', t === 't' && accessInfo && accessInfo.role === 'teacher' ? 'teacher' : 'student') /*iris-teacher-role*/.then(ok => { if (!ok)
                     route('home'); });
                 return;
             }
@@ -3045,7 +3045,7 @@
             try {
                 const sub = await readSubmission(code);
                 const entry = CFG.entries.find(e => e.id === sub.e);
-                if (entry && typeof sub.m === 'string' && teacherSecret && sub.m !== await studentMac(await studentToken(teacherSecret, entry.id), sub.e + '|' + sub.l + '|' + sub.t))
+                if (entry && (typeof sub.m !== 'string' || !teacherSecret || sub.m !== await studentMac(await studentToken(teacherSecret, entry.id), sub.e + '|' + sub.l + '|' + sub.t))) /*iris-signed-answers*/
                     throw Error('mac');
                 if (entry)
                     sub.n = entry.name;
