@@ -38,7 +38,12 @@ jobs:
           TARGET: ${{ vars.TEST_DIR }}
         run: |
           sudo apt-get -qq update && sudo apt-get -qq install -y lftp >/dev/null
-          lftp -u "$FTP_USER,$FTP_PASSWORD" "$FTP_HOST" <<EOF
+          # лишние переводы строки и пробелы при вставке пароля ломают вход — убираем их
+          export LFTP_PASSWORD="$(printf '%s' "$FTP_PASSWORD" | tr -d '\r\n')"
+          FTP_USER="$(printf '%s' "$FTP_USER" | tr -d '\r\n\t ')"
+          FTP_HOST="$(printf '%s' "$FTP_HOST" | tr -d '\r\n\t ')"
+          TARGET="$(printf '%s' "$TARGET" | tr -d '\r\n\t ')"
+          lftp --env-password -u "$FTP_USER" "$FTP_HOST" <<EOF
           set ftp:ssl-force true
           set ssl:verify-certificate yes
           set net:max-retries 3
