@@ -569,6 +569,29 @@ T('cleft', 'cleft sentences and emphasis: What…is… · It was… who… · do
      (['I', 'do', 'believe', 'in my team.'], 'I do believe in my team.')],
     ['What I love about my favourite sport is…', 'It was … who first got me interested in…'])
 
+T('be_A0', 'the verb to be: am / is / are', [
+    ('I ___ a manager.', 'am', ['am', 'is', 'are']), ('She ___ from London.', 'is', ['is', 'am', 'are']), ('They ___ my colleagues.', 'are', ['are', 'is', 'am']),
+    ('___ you an engineer?', 'Are', ['Are', 'Is', 'Do']), ('He ___ busy today.', "isn't", ["isn't", "aren't", 'not']), ('We ___ in the office.', 'are', ['are', 'is', 'be']),
+    ('___ your office big?', 'Is', ['Is', 'Are', 'Does']), ('Are you tired? No, I ___ .', "'m not", ["'m not", "isn't", 'not'])],
+    [('I ___ from Samara.', ['am', "'m"], 'be'), ('My boss ___ very friendly.', ['is', "'s"], 'be'), ('You ___ late!', ['are', "'re"], 'be'), ('___ they engineers?', ['Are'], '❓'),
+     ('Yes, they ___ .', ['are'], 'short answer'), ('She ___ at work today.', ["isn't", 'is not'], '➖'), ('We ___ busy now.', ["aren't", 'are not'], '➖'), ('___ he your colleague?', ['Is'], '❓')],
+    [('I manager. →', ["I'm a manager.", 'I am a manager.']), ('She are from London. →', ["She's from London.", 'She is from London.']), ('You are busy? →', ['Are you busy?']),
+     ('He not is here. →', ["He isn't here.", 'He is not here.', "He's not here."])],
+    [(['am', 'I', 'from Russia.'], 'I am from Russia.'), (['Is', 'she', 'your colleague?'], 'Is she your colleague?'), (["aren't", 'We', 'in the office.'], "We aren't in the office.")],
+    ["I'm … and I'm from …", 'My colleague … is …'])
+
+T('pres_simple_A', 'present simple: I work / she works', [
+    ('I ___ in a hotel.', 'work', ['work', 'works', 'working']), ('She ___ English every day.', 'speaks', ['speaks', 'speak', 'speaking']),
+    ('He ___ coffee.', "doesn't like", ["doesn't like", "don't like", "doesn't likes"]), ('___ you read books in English?', 'Do', ['Do', 'Does', 'Are']),
+    ('___ she live in Kazan?', 'Does', ['Does', 'Do', 'Is']), ('We ___ work on Sundays.', "don't", ["don't", "doesn't", 'not']),
+    ('My brother ___ TV every evening.', 'watches', ['watches', 'watchs', 'watch']), ('Do you like your job? Yes, I ___ .', 'do', ['do', 'am', 'does'])],
+    [('She ___ up at seven.', ['gets'], 'get'), ('He ___ German.', ['studies'], 'study'), ('My boss ___ to work by car.', ['goes'], 'go'), ('I ___ long emails.', ["don't write", 'do not write'], '➖ write'),
+     ('___ they work abroad?', ['Do'], '❓'), ('Anna ___ two languages.', ['speaks'], 'speak'), ('He ___ have a car.', ["doesn't", 'does not'], '➖'), ('___ your sister work in a hotel?', ['Does'], '❓')],
+    [('She work in a bank. →', ['She works in a bank.']), ("He don't like emails. →", ["He doesn't like emails.", 'He does not like emails.']), ('Does she speaks English? →', ['Does she speak English?']),
+     ('You live in Moscow? →', ['Do you live in Moscow?'])],
+    [(['works', 'She', 'in a hotel.'], 'She works in a hotel.'), (['Do', 'you', 'speak', 'English?'], 'Do you speak English?'), (["doesn't", 'He', 'read', 'books.'], "He doesn't read books.")],
+    ['Every day I…', "I don't…"])
+
 # ======================================================================= какой урок — какие темы
 LESSONS = {
     'pelageya-6': ['pres_cont'], 'pelageya-7': ['was_were'], 'pelageya-8': ['past_regular'], 'pelageya-9': ['past_irregular'],
@@ -586,6 +609,8 @@ LESSONS = {
     'vika-8': ['just_already_yet'], 'mussa-4': ['can_A0'], 'yulia-k-7': ['third_cond'], 'olya-b1-6': ['second_cond'], 'sasha-b1-6': ['reported_B1'], 'ekaterina-7': ['used_to'],
     'iola-7': ['passive_B1'], 'milana-7': ['reported_B1'], 'marina-7': ['past_perfect'], 'ksenia-7': ['deduction'], 'dmitry-8': ['mixed_cond'], 'alexey-b2-6': ['passive_B2'],
     'zakhar-mikhail-7': ['reporting_verbs'], 'pasha-7': ['narrative_B2'], 'darya-3': ['narrative_B2'], 'zakhar-mikhail-8': ['cleft'],
+    # новые ученики 30 ноября 2026
+    'irina': ['pres_simple_A'], 'alexey': ['be_A0'],
 }
 
 AFTER_ID = {}  # уроки без раздела «Grammar»: после какого раздела ставить практику
