@@ -93,7 +93,7 @@
         document.body.appendChild(d);
     }
     function login(note) {
-        window.__irisBooting = false;
+        window.__irisBooting = 'login'; // экран входа — это не сбой: плашку «платформа не запустилась» не показываем
         document.documentElement.className = document.documentElement.className.replace(/\s*iris-checking/g, '');
         var box = document.createElement('div');
         box.className = 'iris-login';
@@ -104,8 +104,15 @@
         document.body.appendChild(box);
         box.querySelector('form').addEventListener('submit', function (e) {
             e.preventDefault();
-            var t = tokenOf(box.querySelector('input').value);
-            if (!t) { box.querySelector('input').focus(); return; }
+            var input = box.querySelector('input'), t = tokenOf(input.value);
+            if (!t) {
+                box.querySelector('p').textContent = input.value.trim()
+                    ? 'Это не похоже на личную ссылку. Скопируйте ссылку из сообщения преподавателя целиком и вставьте сюда.'
+                    : 'Вставьте сюда личную ссылку из сообщения преподавателя.';
+                box.querySelector('p').style.color = 'var(--pink-strong, #b0306a)';
+                input.focus();
+                return;
+            }
             location.href = location.pathname.replace(/[^/]*$/, 'index.html') + '?k=' + encodeURIComponent(t) + location.hash;
         });
     }
