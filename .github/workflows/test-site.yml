@@ -15,7 +15,7 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
 
@@ -47,7 +47,7 @@ jobs:
           set ftp:ssl-force true
           set ssl:verify-certificate yes
           set net:max-retries 3
-          mirror -R --ignore-time --parallel=3 --exclude-glob '*.html' --exclude-glob .htaccess out/ $TARGET/
+          mirror -R --ignore-time --parallel=5 --exclude-glob '*.html' --exclude-glob .htaccess out/ $TARGET/
           mirror -R --parallel=2 --include-glob '*.html' --include-glob .htaccess --exclude-glob '*.mp3' --exclude-glob '*.webp' --exclude-glob '*.jpg' out/ $TARGET/
           bye
           EOF
