@@ -1126,6 +1126,9 @@ function speak(t) {
 if (window.irisSpeak) { window.irisSpeak(t); return; }
 try { var u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (_) { }
 }
+function bootIcon(i) { var e = document.querySelectorAll('#iris-boot .ib-row>svg:not(.ib-spark)')[i]; return e ? e.outerHTML.replace(/ style="[^"]*"/, '') : ''; }
+function bootBow() { var e = $('#iris-boot .ib-bow'); return e ? e.outerHTML.replace(/ class="[^"]*"/, '') : ''; }
+var HANG = [['54%', 22, 2], ['61%', 10, 4], ['68%', 28, 3], ['75%', 14, 5]]; // [где, длина ниточки, рисунок]
 var snow = null;
 function snowOn() { try { return localStorage.getItem('iris-snow') !== 'off'; } catch (_) { return true; } }
 function startSnow() {
@@ -1136,21 +1139,27 @@ document.body.appendChild(cv);
 var ctx = cv.getContext('2d'), W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1), flakes = [], raf = 0;
 function size() { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
 size();
-var N = Math.round(Math.min(70, Math.max(28, W * H / 22000)));
-for (var i = 0; i < N; i++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: 1.2 + Math.random() * 2.6, s: .25 + Math.random() * .7, w: Math.random() * 6.28, d: .4 + Math.random() * .8 });
+var COL = ['#c9a35e', '#dfab46', '#c9a35e', '#a3172b', 'dot'];
+var N = Math.round(Math.min(46, Math.max(20, W * H / 26000)));
+for (var i = 0; i < N; i++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: 3 + Math.random() * 4.5, s: .2 + Math.random() * .45, w: Math.random() * 6.28, d: .3 + Math.random() * .6, a: Math.random() * 6.28, va: (Math.random() - .5) * .03, t: Math.random() * 6.28, c: COL[i % COL.length] });
+function star(f) {
+ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.a); ctx.scale(f.r / 5, f.r / 5);
+ctx.beginPath(); ctx.moveTo(0, -5); ctx.lineTo(1.1, -1.1); ctx.lineTo(5, 0); ctx.lineTo(1.1, 1.1); ctx.lineTo(0, 5); ctx.lineTo(-1.1, 1.1); ctx.lineTo(-5, 0); ctx.lineTo(-1.1, -1.1); ctx.closePath();
+ctx.fillStyle = f.c; ctx.fill(); ctx.restore();
+}
 function frame() {
 ctx.clearRect(0, 0, W, H);
 for (var i = 0; i < flakes.length; i++) {
 var f = flakes[i];
-f.y += f.s; f.w += .012; f.x += Math.sin(f.w) * f.d * .35;
-if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
-ctx.beginPath(); ctx.arc(f.x, f.y, f.r + 1, 0, 6.283);
-ctx.fillStyle = 'rgba(150,180,225,' + (.18 + f.r / 14) + ')';
-ctx.fill();
-ctx.beginPath(); ctx.arc(f.x, f.y, f.r * .6, 0, 6.283);
-ctx.fillStyle = 'rgba(255,255,255,.95)';
-ctx.fill();
+f.y += f.s; f.w += .01; f.x += Math.sin(f.w) * f.d * .3; f.a += f.va; f.t += .035;
+if (f.y > H + 8) { f.y = -8; f.x = Math.random() * W; }
+ctx.globalAlpha = .35 + .65 * (.5 + .5 * Math.sin(f.t));
+if (f.c === 'dot') {
+ctx.beginPath(); ctx.arc(f.x, f.y, f.r * .42, 0, 6.283);
+ctx.fillStyle = '#fffaf1'; ctx.fill(); ctx.lineWidth = 1; ctx.strokeStyle = '#dcc39a'; ctx.stroke();
+} else star(f);
 }
+ctx.globalAlpha = 1;
 raf = requestAnimationFrame(frame);
 }
 frame();
@@ -1164,8 +1173,8 @@ document.body.classList.add('iris-ny');
 if (!$('#iris-garland')) {
 var g = document.createElement('div');
 g.id = 'iris-garland'; g.setAttribute('aria-hidden', 'true');
-var h = '';
-for (var i = 0; i < 28; i++) h += '<i style="--i:' + i + '"></i>';
+var h = '<div class="ny-rib"></div><div class="ny-bow">' + bootBow() + '</div>';
+HANG.forEach(function (x, j) { h += '<span class="ny-hang" style="--l:' + x[0] + ';--len:' + x[1] + 'px;--t:' + (3.2 + j * .35) + 's;--d:-' + (j * .7) + 's">' + bootIcon(x[2]) + '</span>'; });
 g.innerHTML = h;
 document.body.appendChild(g);
 }
@@ -1180,17 +1189,19 @@ var box = old || document.createElement('section');
 box.id = 'iris-adv-banner'; box.className = 'adv-banner';
 if (intro.nextElementSibling !== box) intro.insertAdjacentElement('afterend', box);
 var n = openDay(), s = store(), opened = Object.keys(s.o).length, left = daysToNY(), todayOpen = n && !s.o[n];
-var html = '<div class="adv-b-snow" aria-hidden="true"></div>' + orn('bauble') + '<div class="adv-b-txt"><div class="adv-b-kick">🎄 Адвент-календарь Iris School</div><b>' +
+var parade = '';
+for (var i = 0; i < 7; i++) parade += bootIcon(i).replace('<svg', '<svg style="--i:' + i + '"');
+var html = '<div class="adv-b-snow" aria-hidden="true"></div>' + (parade ? '<div class="adv-b-parade" aria-hidden="true">' + parade + '</div>' : '') + '<div class="adv-b-txt"><div class="adv-b-kick">Адвент-календарь Iris School</div><b>' +
 (n <= A.days.length && todayOpen ? 'Окошко №' + n + ' ждёт тебя!' : opened >= A.days.length ? 'Все окошки открыты! ⭐' : 'Сегодняшнее окошко открыто ✨') + '</b><small>' +
 (left > 0 && left <= 31 ? 'До Нового года ' + left + ' ' + plural(left, 'день', 'дня', 'дней') + ' · ' : '') + 'открыто ' + opened + ' из ' + A.days.length + '</small></div>' +
-'<button type="button" class="adv-b-btn' + (todayOpen ? ' pulse' : '') + '" data-adv-open>Открыть</button>' +
-'<button type="button" class="adv-b-snowbtn" data-adv-snow aria-label="Снег: включить или выключить" title="Снег">' + (snowOn() ? '❄️' : '🌙') + '</button>';
+'<div class="adv-b-acts"><button type="button" class="adv-b-btn' + (todayOpen ? ' pulse' : '') + '" data-adv-open>Открыть</button>' +
+'<button type="button" class="adv-b-snowbtn" data-adv-snow aria-label="Искорки: включить или выключить" title="Искорки">' + (snowOn() ? '✨' : '🌙') + '</button></div>';
 if (box.innerHTML !== html) box.innerHTML = html;
 }
 function fab() {
 var b = $('#iris-adv-fab'), home = $('#screen-home'), show = advOn() && !(home && !home.hidden && $('#iris-adv-banner'));
 if (!show) { if (b) b.remove(); return; }
-if (!b) { b = document.createElement('button'); b.id = 'iris-adv-fab'; b.type = 'button'; b.setAttribute('data-adv-open', ''); b.setAttribute('aria-label', 'Адвент-календарь'); b.innerHTML = '🎄'; document.body.appendChild(b); }
+if (!b) { b = document.createElement('button'); b.id = 'iris-adv-fab'; b.type = 'button'; b.setAttribute('data-adv-open', ''); b.setAttribute('aria-label', 'Адвент-календарь'); b.innerHTML = bootIcon(3) || '🎄'; document.body.appendChild(b); }
 var s = store(), n = openDay();
 b.classList.toggle('has-due', !!(n && !s.o[n]));
 }
