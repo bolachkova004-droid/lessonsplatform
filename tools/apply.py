@@ -21,6 +21,8 @@ PATCH_ORDER = ['explain.js', 'review.js', 'goal.js', 'ipa.js', 'offline.js', 'ad
 CSS_ORDER = ['patch.css', 'advent.css']
 EARLY_ORDER = ['early/box-client.js']          # сразу после библиотеки MQTT, до основного скрипта
 EARLY_START, EARLY_END = '<!--iris-early:start-->', '<!--iris-early:end-->'
+BOOT_HEAD = ('<!--iris-boot-head:start-->', '<!--iris-boot-head:end-->')  # 🎄 новогодний экран загрузки: стиль и включатель
+BOOT_BODY = ('<!--iris-boot-body:start-->', '<!--iris-boot-body:end-->')  # и его разметка — первой в <body>
 IN_APP = r"/(Telegram|FBAN|FBAV|Instagram|VKClient|VKAndroidApp|WhatsApp|Line\/|MicroMessenger|OKApp|; wv\))/i"
 START, END = '<!--iris-patch:start-->', '<!--iris-patch:end-->'
 VOICE = 'bf_emma'
@@ -437,6 +439,10 @@ def main():
         raise SystemExit('в доработках не должно быть </script> и </style>')
 
     early = '\n'.join(slim(open(os.path.join(ROOT, 'tools', 'patches', f), encoding='utf8').read()) for f in EARLY_ORDER)
+    boot_ny = json.dumps({'on': adventdata.ON, 'from': adventdata.NY_FROM, 'to': adventdata.NY_TO})
+    boot_js = slim(open(os.path.join(ROOT, 'tools', 'patches', 'boot.js'), encoding='utf8').read()).replace('__IRIS_NY__', boot_ny)
+    boot_css = open(os.path.join(ROOT, 'tools', 'patches', 'boot.css'), encoding='utf8').read()
+    boot_html = open(os.path.join(ROOT, 'tools', 'patches', 'boot.html'), encoding='utf8').read().strip()
     for p, s in pages.items():
         s = apply_hooks(s, p)
         # ранние доработки — сразу после библиотеки MQTT
@@ -448,6 +454,16 @@ def main():
         if i < 0:
             raise SystemExit(p + ': нет библиотеки MQTT')
         s = s[:j] + '\n' + EARLY_START + '<script>' + early + '</script>' + EARLY_END + s[j:]
+        # новогодний экран загрузки: стиль и включатель — в <head>, разметка — первой в <body>
+        for x, y in (BOOT_HEAD, BOOT_BODY):
+            a, b = s.find(x), s.find(y)
+            if a >= 0 and b > a:
+                s = s[:a] + s[b + len(y):]
+        h, i = s.find('</head>'), s.find('<body>')
+        if h < 0 or i < h:
+            raise SystemExit(p + ': нет </head> или <body>')
+        s = (s[:h] + BOOT_HEAD[0] + '<style id="iris-boot-css">' + boot_css + '</style><script>' + boot_js + '</script>' + BOOT_HEAD[1]
+             + s[h:i + 6] + BOOT_BODY[0] + boot_html + BOOT_BODY[1] + s[i + 6:])
         # манифест записей
         audio, dur = read_json(s, 'audio-data'), read_json(s, 'audio-dur')
         added = 0
