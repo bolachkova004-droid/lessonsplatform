@@ -1057,6 +1057,22 @@ var A = null;
 try { A = JSON.parse(($('#iris-advent') || {}).textContent || 'null'); } catch (_) { }
 if (!A || !A.days) return;
 var C = window.__irisCore || null;
+var ORN = {
+stars: '<path class="f" d="M27 3c.8 6.5 2.2 9.4 9.5 10.5C29.2 14.6 27.8 17.5 27 24c-.8-6.5-2.2-9.4-9.5-10.5C24.8 12.4 26.2 9.5 27 3z"/><path class="f" d="M11 18c.5 4.3 1.4 6.2 6.2 7-4.8.8-5.7 2.7-6.2 7-.5-4.3-1.4-6.2-6.2-7 4.8-.8 5.7-2.7 6.2-7z"/><path class="f" d="M29 28c.4 3.2 1.1 4.6 4.6 5.2-3.5.6-4.2 2-4.6 5.2-.4-3.2-1.1-4.6-4.6-5.2 3.5-.6 4.2-2 4.6-5.2z"/>',
+holly: '<path d="M20 21c-3-6-9-9-16-7 2.5 1.5 2.5 4 1.5 5.5 3 .2 4.5 2.6 3.6 5 3.4-1.8 7.5-2.5 10.9-3.5z"/><path d="M20 21c3-6 9-9 16-7-2.5 1.5-2.5 4-1.5 5.5-3 .2-4.5 2.6-3.6 5-3.4-1.8-7.5-2.5-10.9-3.5z"/><path d="M8 16.5c4 1 8 2.6 12 4.5M32 16.5c-4 1-8 2.6-12 4.5"/><circle class="f" cx="17.5" cy="25" r="2.6"/><circle class="f" cx="22.5" cy="25.5" r="2.6"/><circle class="f" cx="20" cy="29.5" r="2.6"/>',
+bauble: '<path d="M20 1v8"/><rect x="16.5" y="9" width="7" height="4" rx="1"/><circle cx="20" cy="25" r="12"/><path d="M8.6 22c7 3.5 15.8 3.5 22.8 0M9 28.5c7 3.5 15 3.5 22 0"/><path class="f" d="M20 17.5l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/>',
+tree: '<path d="M20 6 10 18h5L8 28h6L5 37h30l-9-9h6l-7-10h5z"/><path d="M20 37v3"/><path class="f" d="M20 0l1.2 2.8 3 .3-2.3 2 .7 3-2.6-1.6-2.6 1.6.7-3-2.3-2 3-.3z"/><circle class="f" cx="16" cy="24" r="1.3"/><circle class="f" cx="24" cy="31" r="1.3"/><circle class="f" cx="22" cy="16" r="1.1"/>',
+bow: '<path d="M20 17c-5-7-15-8-15-2s10 5 15 2zm0 0c5-7 15-8 15-2s-10 5-15 2z"/><circle cx="20" cy="17" r="2.4"/><path d="M18.5 19 13 34l4-1.2 2.5 3.4 1-16.7M21.5 19 27 34l-4-1.2-2.5 3.4-1-16.7"/>',
+bell: '<path d="M20 4v4"/><path d="M11 29c2.2-2.4 2.2-6.5 2.2-10.5a6.8 6.8 0 0 1 13.6 0c0 4 0 8.1 2.2 10.5z"/><path d="M9 29h22"/><circle class="f" cx="20" cy="32.5" r="2.4"/><path d="M15.5 15c1-2 2.3-3 3.8-3.2"/>',
+sprig: '<path d="M6 35C14 27 22 17 33 5"/><path d="M11 29.5c-4 .3-6.4-1.6-7.4-4.6 3.8-.4 6.3 1.5 7.4 4.6zM15.5 24.4c-3.7-1-5.3-3.7-5.3-6.9 3.6.9 5.2 3.6 5.3 6.9zM20 19c-3.5-1.2-4.8-4-4.6-7.2 3.4 1.2 4.8 4 4.6 7.2zM16.6 29c.9-3.8 3.5-5.5 6.7-5.6-.8 3.7-3.4 5.4-6.7 5.6zM21.3 23.6c.9-3.8 3.4-5.6 6.6-5.8-.7 3.7-3.3 5.5-6.6 5.8zM25.8 18c.8-3.6 3.2-5.3 6.3-5.5-.7 3.5-3.1 5.3-6.3 5.5z"/>',
+flake: (function () { var h = ''; for (var a = 0; a < 360; a += 60) h += '<path transform="rotate(' + a + ' 20 20)" d="M20 20V3M20 8.5l-4-4M20 8.5l4-4M20 14l-3-2.5M20 14l3-2.5"/>'; return h + '<circle cx="20" cy="20" r="2.2"/>'; })(),
+balls: '<path d="M12 0v15M27 0v21M34 0v9"/><circle cx="12" cy="19.5" r="4.5"/><circle cx="27" cy="27" r="6"/><path d="M23 25.5c2.5 1.5 5.5 1.5 8 0"/><path class="f" d="M34 11l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z"/>'
+};
+var ORN_ORDER = ['stars', 'holly', 'bauble', 'tree', 'bow', 'bell', 'sprig', 'flake', 'balls'];
+function orn(name, cls) { return '<span class="adv-orn' + (cls ? ' ' + cls : '') + '" aria-hidden="true"><svg viewBox="0 0 40 40">' + ORN[name] + '</svg></span>'; }
+var CORNER = '<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 14h52M14 60v52"/><path d="M68 21h26M21 68v26" opacity=".55"/><path d="M90 9l5 5-5 5-5-5zM9 90l5 5-5 5-5-5z" fill="currentColor" stroke="none"/>' +
+'<circle cx="40" cy="40" r="27" stroke-dasharray="1 4"/><circle class="med" cx="40" cy="40" r="18"/><g class="pet"><ellipse cx="40" cy="40" rx="2.8" ry="12"/><ellipse cx="40" cy="40" rx="2.8" ry="12" transform="rotate(45 40 40)"/><ellipse cx="40" cy="40" rx="2.8" ry="12" transform="rotate(90 40 40)"/><ellipse cx="40" cy="40" rx="2.8" ry="12" transform="rotate(135 40 40)"/></g>' +
+'<circle class="dot ctr" cx="40" cy="40" r="2.6"/><circle class="dot" cx="104" cy="14" r="2.4"/><circle class="dot" cx="112" cy="14" r="2.4"/><circle class="dot" cx="14" cy="104" r="2.4"/><circle class="dot" cx="14" cy="112" r="2.4"/></svg>';
 var MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
 var preview = '';
 try {
@@ -1164,7 +1180,7 @@ var box = old || document.createElement('section');
 box.id = 'iris-adv-banner'; box.className = 'adv-banner';
 if (intro.nextElementSibling !== box) intro.insertAdjacentElement('afterend', box);
 var n = openDay(), s = store(), opened = Object.keys(s.o).length, left = daysToNY(), todayOpen = n && !s.o[n];
-var html = '<div class="adv-b-snow" aria-hidden="true"></div><div class="adv-b-txt"><div class="adv-b-kick">🎄 Адвент-календарь Iris School</div><b>' +
+var html = '<div class="adv-b-snow" aria-hidden="true"></div>' + orn('bauble') + '<div class="adv-b-txt"><div class="adv-b-kick">🎄 Адвент-календарь Iris School</div><b>' +
 (n <= A.days.length && todayOpen ? 'Окошко №' + n + ' ждёт тебя!' : opened >= A.days.length ? 'Все окошки открыты! ⭐' : 'Сегодняшнее окошко открыто ✨') + '</b><small>' +
 (left > 0 && left <= 31 ? 'До Нового года ' + left + ' ' + plural(left, 'день', 'дня', 'дней') + ' · ' : '') + 'открыто ' + opened + ' из ' + A.days.length + '</small></div>' +
 '<button type="button" class="adv-b-btn' + (todayOpen ? ' pulse' : '') + '" data-adv-open>Открыть</button>' +
@@ -1179,7 +1195,16 @@ var s = store(), n = openDay();
 b.classList.toggle('has-due', !!(n && !s.o[n]));
 }
 var ORDER = [12, 3, 25, 7, 18, 1, 22, 9, 15, 28, 5, 20, 31, 11, 2, 26, 14, 8, 24, 17, 4, 29, 10, 21, 6, 13, 27, 19, 16, 23, 30];
-var BIG = { 24: 1, 25: 1, 31: 1 };
+var SIZE = { 25: 'big', 31: 'big', 3: 'w', 8: 'w', 14: 'w', 20: 'w', 27: 'w', 12: 'w', 6: 't', 11: 't', 17: 't', 22: 't', 29: 't' }; // 31 + 6 + 6 + 5 = 48 клеток: ровно 12 рядов по 4 или 8 по 6
+var DES = ['red', 'white', 'gold', 'dots', 'pine', 'lines', 'red', 'vstripe', 'white', 'lattice', 'gold', 'candy'];
+var RING = { dots: 1, lines: 1, vstripe: 1, lattice: 1, candy: 1 };
+function lid(d, i, label) {
+var size = SIZE[d] || '', des = DES[i % DES.length];
+if (size === 'big') des = d === 31 ? 'pine' : 'red';
+var corner = (d % 2) ? ['tl', 'o-bl'] : ['br', 'o-tr'];
+if (RING[des]) return { cls: 'd-' + des, html: '<b class="adv-num c ring">' + d + '</b>' + label };
+return { cls: 'd-' + des, html: orn(size === 'big' ? (d === 31 ? 'stars' : 'tree') : ORN_ORDER[d % ORN_ORDER.length], corner[1]) + '<b class="adv-num ' + corner[0] + '">' + d + '</b>' + label };
+}
 function render() {
 var ov = $('#iris-adv');
 if (!ov) {
@@ -1189,17 +1214,17 @@ document.body.appendChild(ov);
 }
 var s = store(), n = openDay(), t = tier(), stars = Object.keys(s.r).filter(function (k) { return s.r[k] === 1; }).length, opened = Object.keys(s.o).length;
 var doors = ORDER.map(function (d, i) {
-var day = A.days[d - 1], can = d <= n, isOpen = !!s.o[d];
-return '<button type="button" class="adv-door c' + (i % 6) + (BIG[d] ? ' big' : '') + (isOpen ? ' open' : '') + (can ? '' : ' locked') + (d === n && !isOpen ? ' today' : '') + '" data-d="' + d + '" aria-label="Окошко ' + d + (can ? '' : ', откроется ' + d + ' декабря') + '">' +
+var day = A.days[d - 1], can = d <= n, isOpen = !!s.o[d], L = lid(d, i, d === n && !isOpen ? '<small>сегодня</small>' : '');
+return '<button type="button" class="adv-door ' + L.cls + (SIZE[d] ? ' ' + SIZE[d] : '') + (isOpen ? ' open' : '') + (can ? '' : ' locked') + (d === n && !isOpen ? ' today' : '') + '" data-d="' + d + '" aria-label="Окошко ' + d + (can ? '' : ', откроется ' + d + ' декабря') + '">' +
 '<span class="adv-in"><span class="adv-emo">' + day.e + '</span>' + (s.r[d] === 1 ? '<span class="adv-star">⭐</span>' : '') + '</span>' +
-'<span class="adv-lid"><b>' + d + '</b>' + (d === n && !isOpen ? '<small>сегодня</small>' : '') + '</span></button>';
+'<span class="adv-lid">' + L.html + '</span></button>';
 }).join('');
-ov.innerHTML = '<div class="adv-sky" aria-hidden="true"></div><div class="adv-wrap"><div class="adv-head"><div><div class="adv-kick">IRIS SCHOOL · ДЕКАБРЬ</div><h2>Адвент-календарь</h2>' +
-'<p>Каждый день открывается новое окошко: факт, шутка или слово дня — и маленькое задание. ⭐ за верный ответ!</p></div>' +
-'<button type="button" class="adv-x" data-adv-close aria-label="Закрыть">✕</button></div>' +
+ov.innerHTML = '<div class="adv-sky" aria-hidden="true"></div><div class="adv-wrap"><button type="button" class="adv-x" data-adv-close aria-label="Закрыть">✕</button>' +
+'<div class="adv-head"><span class="adv-corner l">' + CORNER + '</span><span class="adv-corner r">' + CORNER + '</span><div class="adv-kick">IRIS SCHOOL</div><h2><small>Happy</small>Holidays</h2>' +
+'<p>Адвент-календарь: каждый день открывается новое окошко — факт, шутка или слово дня и маленькое задание. ⭐ за верный ответ!</p></div>' +
 '<div class="adv-stats"><span>🎁 <b>' + opened + '</b> из ' + A.days.length + '</span><span>⭐ <b>' + stars + '</b></span>' +
 '<span class="adv-tier" role="group" aria-label="Уровень заданий"><button type="button" data-adv-tier="a" class="' + (t === 'a' ? 'on' : '') + '">Проще</button><button type="button" data-adv-tier="b" class="' + (t === 'b' ? 'on' : '') + '">Сложнее</button></span></div>' +
-'<div class="adv-grid">' + doors + '</div><p class="adv-foot">Пропустили день? Ничего страшного — прошлые окошки можно открыть в любой момент.</p></div><div class="adv-toast" aria-live="polite"></div>';
+'<div class="adv-grid">' + doors + '</div><p class="adv-foot">Адвент-календарь Iris School<br>' + A.days.length + ' окошко до Нового года<span>Пропустили день? Ничего страшного — прошлые окошки можно открыть в любой момент.</span></p></div><div class="adv-toast" aria-live="polite"></div>';
 ov.hidden = false;
 document.documentElement.classList.add('adv-lock');
 }
@@ -1237,8 +1262,8 @@ return '<button type="button" class="adv-opt' + cls + '" data-i="' + i + '"' + (
 }).join('');
 var dt = dayISO(d).split('-');
 c.innerHTML = '<div class="adv-card" role="document"><button type="button" class="adv-x" data-adv-card-close aria-label="Закрыть">✕</button>' +
-'<div class="adv-c-kick">' + esc(A.kinds[day.k] || '') + ' · ' + Number(dt[2]) + ' ' + MONTHS[Number(dt[1]) - 1] + '</div>' +
-'<div class="adv-c-emo">' + day.e + '</div><h3>' + esc(day.t) + '</h3>' +
+'<div class="adv-c-top"><div class="adv-stamp"><span><span class="adv-c-emo">' + day.e + '</span><i>' + dt[0] + '</i></span><div class="adv-mark">Iris<br>School<br>' + Number(dt[2]) + '.' + dt[1] + '</div></div>' +
+'<div><div class="adv-c-kick">' + esc(A.kinds[day.k] || '') + ' · ' + Number(dt[2]) + ' ' + MONTHS[Number(dt[1]) - 1] + '</div><h3>' + esc(day.t) + '</h3></div></div><div class="adv-c-line"></div>' +
 '<p class="adv-c-en">' + esc(L.en) + ' <button type="button" class="adv-say" data-say-adv="' + esc(L.say || L.en) + '" aria-label="Послушать">🔊</button></p>' +
 (t === 'a' ? '<p class="adv-c-ru">' + esc(L.ru) + '</p>' : '<button type="button" class="adv-ru-btn" data-adv-ru>Показать перевод</button><p class="adv-c-ru" hidden>' + esc(L.ru) + '</p>') +
 '<div class="adv-q"><b>' + esc(L.q) + '</b><div class="adv-opts" data-d="' + d + '">' + opts + '</div><div class="adv-fb" aria-live="polite">' +
@@ -1246,7 +1271,7 @@ c.innerHTML = '<div class="adv-card" role="document"><button type="button" class
 '<button type="button" class="adv-done" data-adv-card-close>' + (d < A.days.length ? 'Закрыть · завтра новое окошко ✨' : 'С Новым годом! 🥂') + '</button></div>';
 $('#iris-adv').appendChild(c);
 requestAnimationFrame(function () { c.classList.add('in'); });
-if (day.k === 'wish') setTimeout(function () { burst(c.querySelector('.adv-c-emo'), 26, ['🎆', '✨', '🎇', '⭐', '🎉'], true); }, 350);
+if (day.k === 'wish') setTimeout(function () { burst(c.querySelector('.adv-stamp'), 26, ['🎆', '✨', '🎇', '⭐', '🎉'], true); }, 350);
 }
 function openDoor(btn) {
 var d = Number(btn.getAttribute('data-d')), s = store();
