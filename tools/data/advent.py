@@ -211,8 +211,87 @@ DAYS = [
 assert len(DAYS) == 31
 
 
+# 🎮 Новогодние игры в календаре (кнопка «Игры»): «Нарядим ёлку», «Мешок Деда Мороза» — слова, «Гирлянда» — предложения.
+# В уроках те же игры берут слова и предложения самого урока (tools/patches/nygames.js).
+WORDS = [('tree', 'ёлка'), ('star', 'звезда'), ('present', 'подарок'), ('snowman', 'снеговик'), ('snowflake', 'снежинка'),
+         ('bell', 'колокольчик'), ('candle', 'свеча'), ('reindeer', 'северный олень'), ('sleigh', 'сани'),
+         ('stocking', 'носок для подарков'), ('fireworks', 'фейерверк'), ('wish', 'желание'), ('bauble', 'ёлочный шар'),
+         ('tinsel', 'мишура'), ('ribbon', 'лента'), ('candy cane', 'леденец-тросточка'), ('gingerbread', 'имбирное печенье'),
+         ('hot chocolate', 'горячий шоколад'), ('mittens', 'варежки'), ('ice skates', 'коньки'), ('midnight', 'полночь'),
+         ('decorate', 'украшать'), ('celebrate', 'праздновать'), ('wrap', 'заворачивать (подарок)')]
+SENTENCES = ['We decorate the tree in December.', 'Santa brings presents to children.', 'I make a wish at midnight.',
+             "Let's build a big snowman!", 'The star is on top of the tree.', 'We drink hot chocolate in winter.',
+             'The reindeer pull the sleigh.', 'Happy New Year to you and your family!']
+
+
+# Викторина в календаре (как «Christmas Quiz»): ('mc', вопрос, [(ответ, наклейка), ...], номер верного) — выбор с картинками;
+# ('tf', утверждение, верно ли) — правда или нет; ('gap', 'предложение с ___', [варианты], номер верного) — вставить слово.
+# Наклейки: star bell stocking candle hat sweater wreath bow cane flake gift cocoa snowman gingerbread mistletoe.
+QUIZ = [
+    ('mc', 'What do people often put on top of a Christmas tree?', [('a star', 'star'), ('a bell', 'bell'), ('a stocking', 'stocking'), ('a candle', 'candle')], 0),
+    ('tf', 'Snowmen are made of sand.', False),
+    ('gap', 'Santa comes down the ___ with the presents.', ['chimney', 'window', 'garden'], 0),
+    ('mc', 'What do children hang by the fireplace for small presents?', [('a stocking', 'stocking'), ('a hat', 'hat'), ('a wreath', 'wreath'), ('a bow', 'bow')], 0),
+    ('tf', 'In Britain, most children open their presents on 25 December.', True),
+    ('gap', 'People say «Happy New Year!» at ___ on 31 December.', ['midnight', 'breakfast', 'lunchtime'], 0),
+    ('mc', 'Which one can you eat?', [('a gingerbread man', 'gingerbread'), ('a snowman', 'snowman'), ('a wreath', 'wreath'), ('a snowflake', 'flake')], 0),
+    ('tf', "'The Nutcracker' is a ballet with music by Tchaikovsky.", True),
+    ('gap', "Santa's reindeer pull his ___ .", ['sleigh', 'car', 'bike'], 0),
+    ('mc', 'What do people hang on the front door at Christmas?', [('a wreath', 'wreath'), ('a sweater', 'sweater'), ('hot chocolate', 'cocoa'), ('a candy cane', 'cane')], 0),
+]
+
+# Детектив «Who took the star?» (только в календаре): гости, улики (кого улика исключает) и развязка. Вор — тот, кто останется.
+MYSTERY = {
+    'title': 'Who took the star?', 'ru': 'Кто взял звезду?',
+    'intro': ('On Christmas Eve the golden star disappeared from the top of the big tree in the hall. Six guests were at the party. Read about them and find the thief!',
+              'В сочельник с макушки большой ёлки в зале пропала золотая звезда. На празднике было шесть гостей. Прочитайте о них и найдите вора!'),
+    'who': [
+        ('ella', 'Ella the elf', 'elf', "I'm Santa's elf and I make toys. I'm very short and I can't climb. At eight o'clock I was in the kitchen with Gus.",
+         'Я эльф Санты, делаю игрушки. Я очень маленькая и не умею лазать. В восемь часов я была на кухне с Гасом.'),
+        ('sam', 'Sam the snowman', 'snowman', "I'm tall, but I never go into warm rooms. I don't want to melt! At eight o'clock I was in the garden.",
+         'Я высокий, но никогда не захожу в тёплые комнаты — не хочу растаять! В восемь часов я был в саду.'),
+        ('rudy', 'Rudy the reindeer', 'reindeer', "I've got a red nose and I can fly. At eight o'clock I was in the hall, near the tree. I was eating a carrot.",
+         'У меня красный нос, и я умею летать. В восемь часов я был в зале, у ёлки. Я ел морковку.'),
+        ('gus', 'Gus the gingerbread man', 'gingerbread', "I'm small and very fast. At eight o'clock I was in the kitchen with Ella.",
+         'Я маленький и очень быстрый. В восемь часов я был на кухне с Эллой.'),
+        ('pip', 'Pip the penguin', 'penguin', "I can swim, but I can't fly or climb. I love shiny things! At eight o'clock I was in the hall. I was dancing.",
+         'Я умею плавать, но не умею летать и лазать. Обожаю блестящие вещи! В восемь часов я был в зале — танцевал.'),
+        ('kitty', 'Kitty the cat', 'cat', "I can climb very well. I love shiny things too! At eight o'clock I was in the hall, under the tree.",
+         'Я отлично лазаю. Я тоже обожаю блестящие вещи! В восемь часов я была в зале, под ёлкой.'),
+    ],
+    'clues': [
+        ("The star disappeared at eight o'clock. The thief was in the hall.", 'Звезда пропала в восемь часов. Вор был в зале.', ['ella', 'sam', 'gus']),
+        ('The star was at the very top of the tree. The thief can fly or climb.', 'Звезда была на самой макушке. Вор умеет летать или лазать.', ['pip']),
+        ('There is glitter on the floor… The thief loves shiny things.', 'На полу блёстки… Вор обожает блестящие вещи.', ['rudy']),
+    ],
+    'thief': 'kitty',
+    'end': ("It was Kitty! «I'm sorry! The star was so shiny… I only wanted to play with it.» Now the star is back on the tree. Merry Christmas!",
+            'Это Китти! «Простите! Звезда так блестела… Я просто хотела с ней поиграть». Теперь звезда снова на ёлке. Счастливого Рождества!'),
+}
+
+
+def quiz():
+    out = []
+    for x in QUIZ:
+        if x[0] == 'mc':
+            out.append({'k': 'mc', 'q': x[1], 'o': [a for a, _ in x[2]], 'p': [b for _, b in x[2]], 'ok': x[3]})
+        elif x[0] == 'tf':
+            out.append({'k': 'tf', 'q': x[1], 'o': ['True', 'False'], 'ok': 0 if x[2] else 1})
+        else:
+            out.append({'k': 'gap', 'q': x[1], 'o': x[2], 'ok': x[3]})
+    return out
+
+
+def mystery():
+    m = MYSTERY
+    return {'title': m['title'], 'ru': m['ru'], 'intro': m['intro'], 'thief': m['thief'], 'end': m['end'],
+            'who': [{'id': a, 'name': b, 'pic': c, 'en': d, 'ru': e} for a, b, c, d, e in m['who']],
+            'clues': [{'en': a, 'ru': b, 'x': c} for a, b, c in m['clues']]}
+
+
 def payload():
-    return {'on': ON, 'start': START, 'nyFrom': NY_FROM, 'nyTo': NY_TO, 'kinds': KINDS, 'days': DAYS}
+    return {'on': ON, 'start': START, 'nyFrom': NY_FROM, 'nyTo': NY_TO, 'kinds': KINDS, 'days': DAYS,
+            'words': [{'w': w, 'ru': r} for w, r in WORDS], 'sent': SENTENCES, 'quiz': quiz(), 'mystery': mystery()}
 
 
 def texts():
@@ -221,4 +300,6 @@ def texts():
     for d in DAYS:
         for t in ('a', 'b'):
             out.append(d[t].get('say') or d[t]['en'])
-    return out
+    m = MYSTERY
+    return (out + [w for w, _ in WORDS] + SENTENCES + [x[1].replace('___', '…') for x in QUIZ]
+            + [m['intro'][0], m['end'][0]] + [w[3] for w in m['who']] + [c[0] for c in m['clues']])
