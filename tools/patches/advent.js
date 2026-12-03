@@ -199,7 +199,7 @@
             '<div class="adv-head"><span class="adv-corner l">' + CORNER + '</span><span class="adv-corner r">' + CORNER + '</span><div class="adv-kick">IRIS SCHOOL</div><h2><small>Happy</small>Holidays</h2>' +
             '<p>Адвент-календарь: каждый день открывается новое окошко — факт, шутка или слово дня и маленькое задание. ⭐ за верный ответ!</p></div>' +
             '<div class="adv-stats"><span>🎁 <b>' + opened + '</b> из ' + A.days.length + '</span><span>⭐ <b>' + stars + '</b></span>' +
-            '<span class="adv-tier" role="group" aria-label="Уровень заданий"><button type="button" data-adv-tier="a" class="' + (t === 'a' ? 'on' : '') + '">Проще</button><button type="button" data-adv-tier="b" class="' + (t === 'b' ? 'on' : '') + '">Сложнее</button></span></div>' +
+            '<span class="adv-tier" role="group" aria-label="Уровень заданий"><button type="button" data-adv-tier="a" class="' + (t === 'a' ? 'on' : '') + '">Проще</button><button type="button" data-adv-tier="b" class="' + (t === 'b' ? 'on' : '') + '">Сложнее</button></span>' + (window.irisNyGames ? '<button type="button" class="adv-gbtn" data-nyg-open>🎄 Новогодние игры</button>' : '') + '</div>' +
             '<div class="adv-grid">' + doors + '</div><p class="adv-foot">Адвент-календарь Iris School<br>' + A.days.length + ' окошко до Нового года<span>Пропустили день? Ничего страшного — прошлые окошки можно открыть в любой момент.</span></p></div><div class="adv-toast" aria-live="polite"></div>';
         ov.hidden = false;
         document.documentElement.classList.add('adv-lock');
@@ -313,5 +313,5 @@
         setInterval(tick, 60000); // в полночь откроется новое окошко без перезагрузки
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
-    window.irisAdvent = { open: open, close: close, on: advOn, today: today, refresh: function () { enabled = A.on || !!preview || !!window.IRIS_ADV_DATE; tick(); var ov = $('#iris-adv'); if (ov && !ov.hidden) render(); } };
+    window.irisAdvent = { open: open, close: close, on: advOn, ny: nyOn, today: today, refresh: function () { enabled = A.on || !!preview || !!window.IRIS_ADV_DATE; tick(); var ov = $('#iris-adv'); if (ov && !ov.hidden) render(); } };
 })();
