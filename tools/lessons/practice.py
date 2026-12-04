@@ -607,6 +607,22 @@ T('wh_be_A0', "What's…? Where's…? · my, your, his, her", [
     [(['is', 'What', 'your', 'surname?'], 'What is your surname?'), (['are', 'Where', 'you', 'from?'], 'Where are you from?'), (['office', 'His', 'is', 'in London.'], 'His office is in London.')],
     ['My first name is … and my surname is …', "My colleague's name is … . His / Her …"])
 
+T('simple_cont_A', 'present simple or continuous? · I work / I\'m working', [
+    ('Right now I ___ at reception.', "'m sitting", ["'m sitting", 'sit', 'sitting']), ('I usually ___ at eight.', 'start', ['start', "'m starting", 'starting']),
+    ('Look! A guest ___ .', 'is coming', ['is coming', 'comes', 'coming']), ('Anna ___ five days a week.', 'works', ['works', 'is working', 'work']),
+    ('This week we ___ the evening shift.', "'re working", ["'re working", 'work', 'working']), ('___ you speak English every day?', 'Do', ['Do', 'Are', 'Is']),
+    ('What ___ you doing now?', 'are', ['are', 'do', 'is']), ("She ___ at the moment. It's her break.", "isn't working", ["isn't working", "doesn't work", "aren't working"])],
+    [('Right now Anna ___ an email.', ["'s writing", 'is writing'], 'write'), ('She usually ___ the bookings in the morning.', ['checks'], 'check'),
+     ('Look! The children ___ near reception.', ["'re playing", 'are playing'], 'play'), ('I ___ coffee every morning.', ['drink'], 'drink'),
+     ('This week my colleague ___ . He is ill.', ["isn't working", 'is not working', "'s not working"], '➖ work'), ('___ you working today?', ['Are'], '❓ now'),
+     ('___ you work on Sundays?', ['Do'], '❓ usually'), ('The sun ___ today!', ["'s shining", 'is shining'], 'shine')],
+    [("I'm working here every day. →", ['I work here every day.']), ('She is answer the phone now. →', ["She's answering the phone now.", 'She is answering the phone now.']),
+     ('What you are doing? →', ['What are you doing?']),
+     ("He don't work today. He's ill. →", ["He isn't working today. He's ill.", "He's not working today. He's ill.", "He is not working today. He's ill."])],
+    [(['is', 'Anna', 'drinking', 'a coffee.'], 'Anna is drinking a coffee.'), (['are', 'What', 'you', 'doing?'], 'What are you doing?'),
+     (['usually', 'I', 'check', 'the bookings.'], 'I usually check the bookings.')],
+    ['Usually I … . But right now I am …', 'This week I am …'])
+
 # ======================================================================= какой урок — какие темы
 LESSONS = {
     'pelageya-6': ['pres_cont'], 'pelageya-7': ['was_were'], 'pelageya-8': ['past_regular'], 'pelageya-9': ['past_irregular'],
@@ -628,6 +644,7 @@ LESSONS = {
     'irina': ['pres_simple_A'], 'alexey': ['be_A0'],
     # декабрь 2026, вторые уроки
     'alexey-2': ['wh_be_A0'],
+    'irina-2': ['simple_cont_A'],
 }
 
 AFTER_ID = {}  # уроки без раздела «Grammar»: после какого раздела ставить практику
