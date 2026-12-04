@@ -592,6 +592,21 @@ T('pres_simple_A', 'present simple: I work / she works', [
     [(['works', 'She', 'in a hotel.'], 'She works in a hotel.'), (['Do', 'you', 'speak', 'English?'], 'Do you speak English?'), (["doesn't", 'He', 'read', 'books.'], "He doesn't read books.")],
     ['Every day I…', "I don't…"])
 
+T('wh_be_A0', "What's…? Where's…? · my, your, his, her", [
+    ('___ your name?', "What's", ["What's", 'What', 'Who']), ('___ are you from?', 'Where', ['Where', 'What', 'Who']), ("___ is that man? He's my boss.", 'Who', ['Who', 'What', 'Where']),
+    ('Raj is an engineer. ___ office is in London.', 'His', ['His', 'Her', 'Their']), ('Emma is my colleague. ___ email is new.', 'Her', ['Her', 'His', 'Our']),
+    ('We are in Samara. ___ office is big.', 'Our', ['Our', 'Their', 'We']), ('They are engineers. ___ team is small.', 'Their', ['Their', 'There', 'They']),
+    ('I am Alex. ___ surname is Sokolov.', 'My', ['My', 'I', 'Me'])],
+    [('___ your phone number?', ["What's", 'What is'], '❓ что'), ('___ are your colleagues?', ['Where'], '❓ где'), ('___ is your manager?', ['Who'], '❓ кто'),
+     ('Olga is my boss. ___ office is in Moscow.', ['Her'], 'she →'), ('Max is a manager. ___ desk is near the window.', ['His'], 'he →'),
+     ('We are a team. ___ manager is Olga.', ['Our'], 'we →'), ('Lisa and Tom are from Canada. ___ office is in Toronto.', ['Their'], 'they →'),
+     ('Hello! What is ___ name?', ['your'], 'you →')],
+    [('What your email? →', ["What's your email?", 'What is your email?']), ('Where they are? →', ['Where are they?']),
+     ('Emma is nice. His office is big. →', ['Emma is nice. Her office is big.']),
+     ('They are engineers. There office is small. →', ['They are engineers. Their office is small.', "They're engineers. Their office is small."])],
+    [(['is', 'What', 'your', 'surname?'], 'What is your surname?'), (['are', 'Where', 'you', 'from?'], 'Where are you from?'), (['office', 'His', 'is', 'in London.'], 'His office is in London.')],
+    ['My first name is … and my surname is …', "My colleague's name is … . His / Her …"])
+
 # ======================================================================= какой урок — какие темы
 LESSONS = {
     'pelageya-6': ['pres_cont'], 'pelageya-7': ['was_were'], 'pelageya-8': ['past_regular'], 'pelageya-9': ['past_irregular'],
@@ -611,6 +626,8 @@ LESSONS = {
     'zakhar-mikhail-7': ['reporting_verbs'], 'pasha-7': ['narrative_B2'], 'darya-3': ['narrative_B2'], 'zakhar-mikhail-8': ['cleft'],
     # новые ученики 30 ноября 2026
     'irina': ['pres_simple_A'], 'alexey': ['be_A0'],
+    # декабрь 2026, вторые уроки
+    'alexey-2': ['wh_be_A0'],
 }
 
 AFTER_ID = {}  # уроки без раздела «Grammar»: после какого раздела ставить практику
