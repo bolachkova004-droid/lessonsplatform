@@ -623,6 +623,35 @@ T('simple_cont_A', 'present simple or continuous? · I work / I\'m working', [
      (['usually', 'I', 'check', 'the bookings.'], 'I usually check the bookings.')],
     ['Usually I … . But right now I am …', 'This week I am …'])
 
+T('there_is_A0', 'there is / there are · Is there…? Are there…?', [
+    ('___ a fridge in the room.', 'There is', ['There is', 'There are', 'It is']), ('___ two beds.', 'There are', ['There are', 'There is', 'They are']),
+    ('___ Wi-Fi in the room?', 'Is there', ['Is there', 'Are there', 'There is']), ('___ any towels?', 'Are there', ['Are there', 'Is there', 'There are']),
+    ("There ___ a TV. Sorry!", "isn't", ["isn't", "aren't", 'no']), ("There ___ any shops near here.", "aren't", ["aren't", "isn't", 'not']),
+    ('Is there a lift? — Yes, ___ .', 'there is', ['there is', 'it is', 'there are']), ('Are there any cafés? — No, ___ .', "there aren't", ["there aren't", "there isn't", "they aren't"])],
+    [('___ a shower in the room.', ['There is', "There's"], '1 ➕'), ('___ three chairs.', ['There are'], '3 ➕'), ('___ a kettle?', ['Is there'], '❓ 1'),
+     ('___ any cups?', ['Are there'], '❓ 2+'), ("There ___ a hairdryer.", ["isn't", 'is not'], '➖ 1'), ("There ___ any pillows.", ["aren't", 'are not'], '➖ 2+'),
+     ('Is there a bus stop? — Yes, ___ .', ['there is'], '✅'), ('Are there any rooms? — No, ___ .', ["there aren't", 'there are not'], '❌')],
+    [('There is two beds. →', ['There are two beds.']), ('Is there any towels? →', ['Are there any towels?']),
+     ('There are a fridge. →', ['There is a fridge.', "There's a fridge."]), ("There isn't any cafés. →", ["There aren't any cafés.", 'There are no cafés.'])],
+    [(['there', 'Is', 'Wi-Fi', 'in the room?'], 'Is there Wi-Fi in the room?'), (['are', 'There', 'two', 'beds.'], 'There are two beds.'),
+     (["isn't", 'There', 'a', 'lift.'], "There isn't a lift.")],
+    ['In my room there is… and there are…', "In my street there isn't… / there aren't any…"])
+
+T('deduction_past', "must have / might have / can't have + V3", [
+    ('The ground is wet. It ___ rained in the night.', 'must have', ['must have', "can't have", 'must']), ("She was in Paris. She ___ seen you in Moscow.", "can't have", ["can't have", 'must have', "mustn't have"]),
+    ("I'm not sure. He ___ missed the bus.", 'might have', ['might have', 'must have', "can't have"]), ('They look so happy. They ___ won.', 'must have', ['must have', 'might', "can't have"]),
+    ('The painting must have been ___ at night.', 'taken', ['taken', 'took', 'take']), ('He might have ___ home early.', 'gone', ['gone', 'went', 'go']),
+    ('He must have been ___ — his eyes are red.', 'crying', ['crying', 'cried', 'cry']), ('___ it have been an accident?', 'Could', ['Could', 'Can', 'Must'])],
+    [('The door is open. Somebody ___ forgotten to lock it.', ['must have', "must've"], '95% да'), ("He was asleep. He ___ heard the phone.", ["can't have", "couldn't have", 'cannot have'], '95% нет'),
+     ("She ___ taken a taxi — I don't know.", ['might have', 'may have', 'could have'], '50%'), ('The window ___ been broken from outside.', ['must have'], 'passive'),
+     ("He ___ been working — he was at the beach.", ["can't have", "couldn't have", 'cannot have'], 'continuous ➖'), ('They ___ have got lost.', ['might', 'may', 'could'], '50%'),
+     ('The cake has gone! Someone must have ___ it.', ['eaten'], 'eat'), ('She must have ___ very tired after the trip.', ['been'], 'be')],
+    [('He must forgot. →', ['He must have forgotten.']), ("She mustn't have known. →", ["She can't have known.", "She couldn't have known."]),
+     ('They might have went home. →', ['They might have gone home.', 'They may have gone home.']), ('The car must have stolen. →', ['The car must have been stolen.'])],
+    [(['must have', 'Somebody', 'opened', 'the window.'], 'Somebody must have opened the window.'), (["can't have", 'He', 'been', 'at home.'], "He can't have been at home."),
+     (['might have', 'She', 'missed', 'the train.'], 'She might have missed the train.')],
+    ["My friend didn't answer yesterday. He / She might have…", "It can't have been easy to…"])
+
 # ======================================================================= какой урок — какие темы
 LESSONS = {
     'pelageya-6': ['pres_cont'], 'pelageya-7': ['was_were'], 'pelageya-8': ['past_regular'], 'pelageya-9': ['past_irregular'],
@@ -645,6 +674,12 @@ LESSONS = {
     # декабрь 2026, вторые уроки
     'alexey-2': ['wh_be_A0'],
     'irina-2': ['simple_cont_A'],
+    # 14 декабря 2026
+    'varya-10': ['should_A'], 'olya-7': ['going_to'], 'efim-6': ['past_cont'], 'vladimir-6': ['first_cond'],
+    'sasha-7': ['second_cond'], 'vika-9': ['past_cont'], 'mussa-5': ['there_is_A0'],
+    'yulia-k-8': ['wishes'], 'olya-b1-7': ['third_cond'], 'sasha-b1-7': ['ing_to_B1'], 'ekaterina-8': ['second_cond'],
+    'iola-8': ['first_cond'], 'milana-8': ['relative_B1'], 'marina-8': ['used_to'], 'ksenia-8': ['deduction_past'],
+    'dmitry-9': ['reporting_verbs'], 'alexey-b2-7': ['deduction_past'], 'pasha-8': ['wishes'],
 }
 
 AFTER_ID = {}  # уроки без раздела «Grammar»: после какого раздела ставить практику
