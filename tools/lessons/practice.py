@@ -680,6 +680,8 @@ LESSONS = {
     'yulia-k-8': ['wishes'], 'olya-b1-7': ['third_cond'], 'sasha-b1-7': ['ing_to_B1'], 'ekaterina-8': ['second_cond'],
     'iola-8': ['first_cond'], 'milana-8': ['relative_B1'], 'marina-8': ['used_to'], 'ksenia-8': ['deduction_past'],
     'dmitry-9': ['reporting_verbs'], 'alexey-b2-7': ['deduction_past'], 'pasha-8': ['wishes'],
+    # 21 декабря 2026
+    'zakhar-mikhail-9': ['deduction_past'],
 }
 
 AFTER_ID = {}  # уроки без раздела «Grammar»: после какого раздела ставить практику
