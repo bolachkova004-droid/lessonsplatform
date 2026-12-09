@@ -95,7 +95,7 @@ def flex(S):
     gid = LID + '-games'
     secs.append((gid, 'Games', section(gid, 'Games', 'Play and review', '10 min', games_block(LID, [(w, r) for w, _, r, _, _ in S['cards']], S['case']))))
     meta = {k: S[k] for k in ('id', 'owner', 'title', 'level', 'category', 'minutes', 'grammar', 'date', 'code', 'gvp')}
-    meta.update({'hwSection': '%s-%s' % (P, S['hw'][0][0]), 'hwSince': S['date'] + 'T06:00:00Z', 'draft': S.get('draft', True)})
+    meta.update({'hwSection': '%s-%s' % (P, S['hw'][0][0]), 'hwSince': S['date'] + 'T06:00:00Z', 'draft': S.get('draft', S['id'] != S['owner'])})  # первый урок ученика (id = профиль) не черновик: на нём держится кабинет
     meta.update(S.get('meta', {}))
     d, h = lesson(meta, {}, secs, S['eyebrow'], S['lead'], S['tags'], S.get('quote'))
     return d, h, vocab_of(S['cards'])
