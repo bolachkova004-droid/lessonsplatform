@@ -684,6 +684,7 @@ LESSONS = {
     'zakhar-mikhail-9': ['ing_to_B2'],
     # новые ученики, декабрь 2026
     'alina-2': ['classroom'],
+    'pelageya-11': ['comparatives_A'],
 }
 
 AFTER_ID = {}  # уроки без раздела «Grammar»: после какого раздела ставить практику
