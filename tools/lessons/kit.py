@@ -394,7 +394,7 @@ def std(S):
     meta['minutes'] = S.get('minutes_full', '75–90 min')
     if not isinstance(meta['grammar'], str):  # в описании урока ключ grammar занят разделом грамматики — строка для карточки берётся из gvp
         meta['grammar'] = S.get('grammar_line') or S['gvp']['g']
-    meta.update({'hwSection': P + '-hw-prep', 'hwSince': S['date'] + 'T06:00:00Z', 'draft': S.get('draft', True)})
+    meta.update({'hwSection': P + '-hw-prep', 'hwSince': S['date'] + 'T06:00:00Z', 'draft': S.get('draft', S['id'] != S['owner'])})  # первый урок ученика (id = профиль) не черновик: на нём держится кабинет
     meta.update(S.get('meta', {}))
     d, h = lesson(meta, {}, secs, S['eyebrow'], S['lead'], S['tags'], S.get('quote'))
     return d, h, vocab_of(V['cards'])
