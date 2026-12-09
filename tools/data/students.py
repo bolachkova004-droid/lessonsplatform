@@ -10,4 +10,6 @@ NEW = [
     # 30 ноября 2026: name — в списке учеников у преподавателя, greeting — как платформа обращается к ученику
     {'id': 'irina', 'profile': 'irina', 'name': 'Ирина', 'initials': 'И'},
     {'id': 'alexey', 'profile': 'alexey', 'name': 'Алексей (A1)', 'greeting': 'Алексей', 'initials': 'А'},
+    # 9 декабря 2026: id alina-2, потому что «alina» — прежняя ученица (код входа зависит от id)
+    {'id': 'alina-2', 'profile': 'alina-2', 'name': 'Алина', 'initials': 'А'},
 ]
