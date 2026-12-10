@@ -17,8 +17,8 @@ sys.path.insert(0, os.path.join(ROOT, 'tools', 'voice'))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'data'))
 import harvest, packs as packdata, advent as adventdata, students as studentdata  # noqa: E402
 
-PATCH_ORDER = ['explain.js', 'review.js', 'goal.js', 'ipa.js', 'offline.js', 'advent.js', 'nystickers.js', 'nygames.js']
-CSS_ORDER = ['patch.css', 'advent.css', 'nygames.css']
+PATCH_ORDER = ['explain.js', 'review.js', 'goal.js', 'ipa.js', 'offline.js', 'advent.js', 'nystickers.js', 'nygames.js', 'birthday.js']
+CSS_ORDER = ['patch.css', 'advent.css', 'nygames.css', 'birthday.css']
 EARLY_ORDER = ['early/box-client.js']          # сразу после библиотеки MQTT, до основного скрипта
 EARLY_START, EARLY_END = '<!--iris-early:start-->', '<!--iris-early:end-->'
 BOOT_HEAD = ('<!--iris-boot-head:start-->', '<!--iris-boot-head:end-->')  # 🎄 новогодний экран загрузки: стиль и включатель
@@ -348,6 +348,17 @@ def build_ipa(words, cache, path):
     return {k: v for k, v in have.items() if v}
 
 
+def old_inset(css):
+    """inset: … → top/right/bottom/left: старые iPad и iPhone (iOS до 14.5) не знают inset, и окна (календарь, цель) открывались размером 0."""
+    def rep(m):
+        v = m.group(2).split()
+        if not 1 <= len(v) <= 4 or 'var(' in m.group(2):
+            return m.group(0)
+        t, r, b, l = (v * 4)[:1] + [v[1 % len(v)]] + [v[2 % len(v)] if len(v) > 2 else v[0]] + [v[3] if len(v) == 4 else v[1 % len(v)]]
+        return '%stop:%s;right:%s;bottom:%s;left:%s' % (m.group(1), t, r, b, l)
+    return re.sub(r'([{;]\s*)inset:([^;}]+)', rep, css)
+
+
 def slim(js):
     # без комментариев в начале строк и отступов — страница легче (многострочных шаблонных строк в доработках нет)
     js = re.sub(r'^\s*/\*.*?\*/\s*', '', js, count=1, flags=re.S)
@@ -407,6 +418,8 @@ def main():
     pack_texts = sorted({norm for rows in payload['packs'].values() for w in rows for norm in (harvest.norm(w['en']), harvest.norm(w['ex']))}
                         | {harvest.norm(t) for t in adventdata.texts()})
     advent = adventdata.payload()
+    gpath = os.path.join(ROOT, 'tools', 'data', 'greetings.json')  # 🎂 личные поздравления, зашифрованы ключом ученика (tools/patches/birthday.js)
+    greet = json.load(open(gpath)) if os.path.exists(gpath) else {'v': 1, 'g': {}}
 
     # --- озвучка ---
     need = {}
@@ -434,7 +447,7 @@ def main():
     ipa_table = build_ipa(words, args.cache, os.path.join(ROOT, 'tools', 'data', 'ipa.json'))
 
     js = '\n'.join(slim(open(os.path.join(ROOT, 'tools', 'patches', f), encoding='utf8').read()) for f in PATCH_ORDER)
-    css = '\n'.join(open(os.path.join(ROOT, 'tools', 'patches', f), encoding='utf8').read() for f in CSS_ORDER)
+    css = old_inset('\n'.join(open(os.path.join(ROOT, 'tools', 'patches', f), encoding='utf8').read() for f in CSS_ORDER))
     if '</script' in js.lower() or '</style' in css.lower():
         raise SystemExit('в доработках не должно быть </script> и </style>')
 
@@ -487,13 +500,14 @@ def main():
         a, b = s.find(START), s.find(END)
         if a >= 0 and b > a:
             s = s[:a] + s[b + len(END):]
-        for tag in ('ipa-data', 'iris-packs', 'iris-advent'):
+        for tag in ('ipa-data', 'iris-packs', 'iris-advent', 'iris-greet'):
             m = json_block(s, tag)
             if m:
                 s = s[:m.start()] + s[m.end():]
         block = (START + '\n<script type="application/json" id="ipa-data">' + json.dumps(ipa_table, ensure_ascii=False, separators=(',', ':')) + '</script>\n'
                  + '<script type="application/json" id="iris-packs">' + json.dumps(payload, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>\n'
                  + '<script type="application/json" id="iris-advent">' + json.dumps(advent, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>\n'
+                 + '<script type="application/json" id="iris-greet">' + json.dumps(greet, separators=(',', ':')) + '</script>\n'
                  + '<style id="iris-patch-css">' + css + '</style>\n<script id="iris-patch-js">' + js + '</script>\n' + END + '\n')
         i = s.rfind('</body>')
         if i < 0:
