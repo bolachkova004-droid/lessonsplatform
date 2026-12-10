@@ -1,0 +1,20 @@
+/* 🎂 День рождения (birthday.js) */
+.bd-pick{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 4px}
+.bd-pick select{flex:1 1 140px;min-height:44px;font-size:16px}
+.bd-err{min-height:1.2em;color:#c0392b;font-size:14px;margin:4px 0}
+.bd-modal .irv-card{position:relative;overflow:hidden;background:linear-gradient(160deg,#fff7fb 0%,#fff 45%,#f3f0ff 100%);text-align:center;padding-top:26px}
+.bd-card .irv-close{position:absolute;top:10px;right:10px}
+.bd-cake{font-size:64px;line-height:1;margin:4px 0 8px;animation:bd-pop .7s cubic-bezier(.2,1.6,.4,1) both}
+.bd-card h2{font-size:26px;margin:6px 0 12px;color:#b8326a;font-family:Georgia,'Times New Roman',serif}
+.bd-en{font-size:17px;line-height:1.55;margin:0 auto 10px;max-width:34em;text-align:left}
+.bd-ru{font-size:15px;line-height:1.5;color:#5d5170;margin:0 auto 10px;max-width:34em;text-align:left;border-left:3px solid #e9d3ff;padding-left:10px}
+.bd-from{font-style:italic;color:#6b5b86;margin:4px 0 14px;text-align:right;max-width:34em;margin-left:auto;margin-right:auto}
+.bd-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.bd-confetti{position:fixed;inset:0;z-index:2100;pointer-events:none}
+.bd-banner{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:0 0 14px;padding:14px 16px;border:0;border-radius:16px;cursor:pointer;color:#fff;background:linear-gradient(120deg,#e0457b,#7b61c9);box-shadow:0 8px 24px rgba(123,97,201,.3);font:inherit}
+.bd-banner>span:first-child{font-size:30px}
+.bd-banner b{display:block;font-size:17px}
+.bd-banner small{opacity:.9}
+@keyframes bd-pop{from{transform:scale(.3) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.bd-cake{animation:none}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bd-modal .irv-card{background:linear-gradient(160deg,#2e1f33 0%,#211a2d 50%,#251f38 100%)}:root:not([data-theme="light"]) .bd-card h2{color:#ff8fb8}:root:not([data-theme="light"]) .bd-ru{color:#cfc4e0;border-color:#5b4473}:root:not([data-theme="light"]) .bd-from{color:#c9b8e6}}
