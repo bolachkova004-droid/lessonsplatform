@@ -181,6 +181,22 @@ def easy(title, idea, rows, examples, traps, note='', choose=None):
                               for i, (h, b) in enumerate(steps, 1))))
 
 
+def talk(kind, items):
+    """Вопросы для обсуждения после слов (kind='v') и после грамматики (kind='g'): новый материал сразу уходит в речь.
+    items: ['вопрос' | ('вопрос', 'начало ответа')]. Без полей ввода — id полей урока не сдвигаются."""
+    head = {'v': ('💬 Talk · use the new words', 'Обсудим: отвечайте преподавателю, используя новые слова'),
+            'g': ('💬 Talk · use the new grammar', 'Обсудим: отвечайте преподавателю, используя новую грамматику')}[kind]
+    li = ''.join('<li>%s%s</li>' % (e(q[0] if isinstance(q, tuple) else q), ('<br><small>↳ %s</small>' % e(q[1])) if isinstance(q, tuple) and q[1] else '') for q in items)
+    return '<div class="box think talk"><b>%s</b>%s<ol>%s</ol></div>' % (head[0], ru(head[1]), li)
+
+
+def rule_reminder(G):
+    """Короткое правило в начале домашки по грамматике."""
+    ch = ''.join('<li><b>%s</b> — %s</li>' % (q, a) for q, a in G.get('choose') or [])
+    return ('<div class="box rule-mini"><b>📘 Remember the rule · Вспомните правило</b><p><b>%s</b></p><p>%s</p>%s%s</div>'
+            % (G['head'], G['idea'], ('<ul>%s</ul>' % ch) if ch else '', ('<p><small>%s</small></p>' % G['note']) if G.get('note') else ''))
+
+
 def say_list(items):
     return '<ul class="say-list stress">%s</ul>' % ''.join('<li>%s<span>%s</span></li>' % (say(t), label) for t, label in items)
 
@@ -275,7 +291,11 @@ def std(S):
     письмо, рефлексия, домашка. Необязательные ключи S: think, notice, extra, auction, task, reflect (см. tools/README.md)."""
     import flex
     import extras  # «время подумать» и задание для уроков, собранных раньше
+    import talks  # вопросы для обсуждения после слов и после грамматики
     S = dict(extras.X.get(S['id'], {}), **S)
+    TK = S.get('talk') or talks.T.get(S['id'])
+    if not TK and S['date'] >= '2026-12-14':
+        raise ValueError('%s: нет вопросов для обсуждения (talk: v — после слов, g — после грамматики); добавьте в урок или в tools/lessons/talks.py' % S['id'])
     P, LID = S['prefix'], S['id']
     ids = Ids(P)
     secs = []
@@ -313,20 +333,22 @@ def std(S):
         rubric('a', 'Tap each card, press 🔊 and repeat.', 'Нажимайте на карточки, слушайте и повторяйте.') + bank(S['code'], V['theme'], V['cards'])
         + rubric('b', 'Which word is it?', 'Какое это слово?') + ex_select(ids, V['match'])
         + rubric('c', 'Complete the sentences.', 'Вставьте слово.') + ex_gaps(ids, V['gaps'])
-        + (rubric('d', V['more'][0], V['more'][1]) + ex_gaps(ids, V['more'][2]) if V.get('more') else ''))
+        + (rubric('d', V['more'][0], V['more'][1]) + ex_gaps(ids, V['more'][2]) if V.get('more') else '')
+        + (rubric('e' if V.get('more') else 'd', '<b>Talk.</b> Answer the questions. Use the new words.', 'Ответьте на вопросы — с новыми словами.') + talk('v', TK['v']) if TK else ''))
     # 4 · грамматика: заметить → правило → тренировка
     rule = easy(G['head'], G['idea'], G['rows'], G['examples'], G['traps'], G.get('note', ''), choose=G.get('choose'))
     N = S.get('notice')
     if N:
         gbody = (rubric('a', N[0], N[1]) + flex.examples(N[2])
                  + deck('Discover · Догадайтесь', [mc('%s-n%d' % (P, i + 1), q, o, k) for i, (q, o, k) in enumerate(N[3])])
-                 + rubric('b', 'Now check the rule. Press 🔊 and repeat the examples.', 'Теперь сверьтесь с правилом.') + flex.reveal('📘 The rule · Правило', rule))
+                 + rubric('b', 'Now check the rule. Press 🔊 and repeat the examples.', 'Теперь сверьтесь с правилом.') + flex.reveal('📘 The rule · Правило', rule, opened=True))
         nl = 'cd'
     else:
         gbody = rubric('a', 'Read the steps. Press 🔊 and repeat.', 'Прочитайте шаги, слушайте и повторяйте.') + rule
         nl = 'bc'
     gbody += (rubric(nl[0], '<b>Step 1.</b> ' + G['ex1'][0], G['ex1'][1]) + ex_gaps(ids, G['ex1'][2])
-              + rubric(nl[1], '<b>Step 2.</b> ' + G['ex2'][0], G['ex2'][1]) + ex_order(ids, G['ex2'][2]))
+              + rubric(nl[1], '<b>Step 2.</b> ' + G['ex2'][0], G['ex2'][1]) + ex_order(ids, G['ex2'][2])
+              + (rubric(chr(ord(nl[1]) + 1), '<b>Step 3. Talk.</b> Answer the questions. Use the new grammar.', 'Шаг 3. Ответьте на вопросы — с новой грамматикой.') + talk('g', TK['g']) if TK else ''))
     add('grammar', 'Grammar', G['title'], '15 min', gbody)
     extras('grammar')
     # 5 · чтение
@@ -379,7 +401,7 @@ def std(S):
         + rubric('b', 'Press 🔊. Choose what you hear.', 'Нажмите 🔊 и выберите, что прозвучало.') + ex_listen_pick(ids, H['listen'])
         + rubric('c', 'Complete the sentences.', 'Вставьте слово.') + ex_gaps(ids, H['words_gaps']))
     add('hw-grammar', 'Homework: grammar', 'grammar', '10 min', intro('🏋️', 'Homework, part 2 of 2: grammar.', '10 minutes', 'Часть 2: грамматика. В конце — «Отправить преподавателю».')
-        + rubric('a', H['gaps'][0], H['gaps'][1]) + ex_gaps(ids, H['gaps'][2])
+        + rule_reminder(G) + rubric('a', H['gaps'][0], H['gaps'][1]) + ex_gaps(ids, H['gaps'][2])
         + rubric('b', 'Correct the mistakes. Write the sentence.', 'Исправьте ошибку и напишите предложение целиком.') + ex_lines(ids, H['fix'])
         + rubric('c', 'Put the words in order.', 'Соберите предложения.') + ex_order(ids, H['order'])
         + rubric('d', 'Done? Send your homework.', 'Готово? Отправьте домашку.') + send_box())
