@@ -17,9 +17,9 @@ def think(ids, prompt, ru_line, placeholders, mins='1–2 min'):
     return ('<div class="box think"><b>⏳ Think time · %s</b><p>%s%s</p></div>' % (e(mins), prompt, ru(ru_line))) + lines(ids, placeholders)
 
 
-def reveal(summary, html):
-    """Спрятанное: правило после догадки, текст аудио, образец ответа."""
-    return '<details class="reveal"><summary>%s</summary><div class="reveal-body">%s</div></details>' % (summary, html)
+def reveal(summary, html, opened=False):
+    """Спрятанное: текст аудио, образец ответа. opened=True — блок сразу раскрыт (правило грамматики: свёрнутое его не замечали)."""
+    return '<details class="reveal"%s><summary>%s</summary><div class="reveal-body">%s</div></details>' % (' open' if opened else '', summary, html)
 
 
 def examples(items, title='Look at these sentences · Посмотрите на примеры'):
