@@ -101,6 +101,8 @@ body.irv-open{overflow:hidden}
 .reveal summary{cursor:pointer;padding:10px 14px;font-weight:700;color:#5b3a9e}
 .reveal-body{padding:0 14px 12px}
 .box.think{background:#f2f8f5;border-color:#cfe6da}
+.box.talk ol{margin:8px 0 0;padding-left:22px}.box.talk li{margin:6px 0}.box.talk small{color:#5b6b63}
+.box.rule-mini{background:#fbf7ff;border-color:#e3d4f5}.box.rule-mini ul{margin:6px 0;padding-left:20px}
 .box.examples ol{margin:6px 0 0;padding-left:20px;line-height:1.7}
 .role-card ul{margin:6px 0 0;padding-left:18px;line-height:1.55}
 .role-card.role-a{border-top:4px solid #e6007a}.role-card.role-b{border-top:4px solid #2b5fae}
