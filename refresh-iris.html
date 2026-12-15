@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Обновление уроков · Iris School</title>
+<style>
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:#f7f5fc;color:#29223c;font:17px/1.55 system-ui}
+main{width:min(28rem,80%);padding:clamp(20px,4vw,48px);background:white;border-radius:22px;box-shadow:0 12px 60px #36205612}
+b{color:#66568b;letter-spacing:2px;font-size:13px}h1{font: bold 32px Georgia;margin:.6em 0}
+a,button{box-sizing:border-box;display:block;text-align:center;padding:13px;background:#625189;color:white;border:0;border-radius:12px;width:100%;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+[hidden]{display:none}button:disabled{opacity:.6;cursor:progress}small{display:block;color:#615874}
+</style>
+<main><b>IRIS SCHOOL</b><h1>Обновить уроки</h1>
+<p>Эта кнопка очищает офлайн-кэш Iris School только в этом браузере и загружает свежую страницу. Вход и сохранённые ответы останутся на месте.</p>
+<small>Понадобится интернет. Чтобы снова пользоваться уроками без связи, откройте нужные страницы после обновления.</small>
+<p role="status" id="status"></p><button id="refresh">Обновить кэш уроков</button>
+<a href="/platform/#home" id="open" hidden>Открыть кабинет</a></main>
+<script>
+const button = document.getElementById('refresh');
+const statusLine = document.getElementById('status');
+button.onclick = async () => {
+  button.disabled = true;
+  statusLine.textContent = 'Проверяем связь с платформой…';
+  let cleared = false;
+  try {
+    const path = '/platform/';
+    const response = await fetch(path, {cache:'reload', redirect:'error'});
+    if (!response.ok || !response.headers.get('content-type')?.includes('text/html')) throw Error();
+    const html = await response.clone().text();
+    if (!html.includes('Iris School') || html.length < 1000) throw Error();
+    const key = 'iris-v1';
+    const existed = await caches.delete(key);
+    cleared = true;
+    const cache = await caches.open(key);
+    await cache.put(path, response);
+    statusLine.textContent = existed ? 'Кэш Iris School очищен. Новая страница загружена.' : 'Старого кэша Iris School не было. Новая страница загружена.';
+    button.hidden = true;
+    document.getElementById('open').hidden = false;
+  } catch {
+    statusLine.textContent = cleared ? 'Кэш очищен. Сохранить свежую страницу не удалось. Повторите попытку.' : 'Кэш не изменён. Проверьте подключение и разрешение браузера на хранение данных.';
+    button.disabled = false;
+  }
+};
+</script></html>
