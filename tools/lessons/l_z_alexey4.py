@@ -35,7 +35,7 @@ def build():
     menu = reading('Conference Café', 'Цены за одну порцию',
                    ['Tea £2  ·  Coffee £3  ·  Apple juice £2',
                     'Cheese sandwich £4  ·  Cake £3  ·  Milk is free.'])
-    add('words', 'Vocabulary', 'What’s on the menu?', '8 min',
+    add('words', 'Vocabulary', 'What’s on the menu?', '5 min',
         rubric('a', 'Listen, repeat and turn the cards over.', 'Послушайте и повторите. Нажмите на карточку, чтобы увидеть перевод.')
         + bank('1D', 'At the café', cards) + menu
         + ex_select(ids, [('Яблочный сок', 'apple juice', ['milk', 'tea', 'apple juice'], ''),
@@ -51,7 +51,7 @@ def build():
                 ('f', 'Nine pounds. For here or to go?'),
                 ('m', 'To go, please. Can I have a receipt?'),
                 ('f', 'Of course. Here you are.')]
-    add('listen', 'Listening', 'Alex orders breakfast', '9 min',
+    add('listen', 'Listening', 'Alex orders breakfast', '6 min',
         rubric('a', 'Listen twice.', 'Сначала назовите два напитка. Затем послушайте ещё раз и проверьте сумму.')
         + listening('ax1d-cafe', dialogue, 'At the counter', names={'m':'Alex','f':'Barista'})
         + deck('Check the order', [
@@ -59,7 +59,7 @@ def build():
             mc(ids('q'), 'What is the drink for the friend?', ['Coffee', 'Tea', 'Apple juice'], 1),
             mc(ids('q'), 'How much is the order?', ['Seven pounds', 'Ten pounds', 'Nine pounds'], 2),
             mc(ids('q'), 'Where will Alex take the food?', ['Away from the café', 'To a café table'], 0)]))
-    add('grammar', 'Grammar', 'I like or I’d like?', '10 min',
+    add('grammar', 'Grammar', 'I like or I’d like?', '7 min',
         reading('At the counter', 'I’d like = I would like. В заказе это вежливое «мне, пожалуйста».',
                 ['I like tea. — Я люблю чай.', 'I’d like a tea, please. — Мне один чай, пожалуйста.',
                  'Would you like milk? — Хотите молока?', 'Yes, please. / No, thank you.',
@@ -75,7 +75,7 @@ def build():
                   'A preference or an order?', names={'m':'Alex','f':'Emma'})
         + rubric('a','Which lines are orders?', 'В каких двух репликах делают заказ? Повторите их, затем замените напиток.')
         + deck('Listen again', [mc(ids('q'),'Which lines are orders?', ['1 and 4','2 and 3','3 and 4'],1)]))
-    add('read','Reading','The extra cake','8 min', menu
+    add('read','Reading','The extra cake','5 min', menu
         + reading('A new order for Raj', 'Проверьте другой заказ. Сравните сообщение и чек.',
                   ['Raj: “I’d like an apple juice and a cheese sandwich, please. No cake today. I have seven pounds.”',
                    'Receipt • 9:48 • Apple juice £2 · Cheese sandwich £4 · Cake £3 · Total £9.',
@@ -86,12 +86,26 @@ def build():
             mc(ids('q'),'How much money will Raj have left?', ['£2','£3','£1'],2),
             mc(ids('q'),'When must Raj leave the café at the latest?', ['9:55','10:00','9:59'])])
         + lines(ids,['Excuse me, I didn’t order …']))
-    add('role','Speaking','A café for two','12 min', menu
+    z = Ids('ax1d-more')
+    from kit import ex_gaps, ex_order, say_list
+    add('practice','Practice','My usual breakfast or today’s order?', '6 min',
+        reading('Every day → today','Обычно говорим I like. Для заказа сейчас используем I’d like. После would ставим like без окончания.', ['I like juice, but today I’d like tea.','Would you like milk? Yes, please. / No, thank you.'])
+        + ex_gaps(z,[('I would','like','a sandwich, please.','like'),('How much','are','two teas?','be'),('How much','is','the juice?','be'),('Would','you','like milk?','ты')])
+        + ex_order(z,[(['tea','I’d','a','like'],'I’d like a tea'),(['like','you','Would','milk'],'Would you like milk')])
+        + say_list([('I like tea.','I like tea.'),('I’d like tea, please.','I’d like tea, please.')]))
+    add('discussion','Discussion','Breakfast together','4 min',
+        reading('Ask your teacher','Выбери два вопроса. Сначала ответь сам, затем спроси собеседника и уточни одну деталь.', ['What do you like for breakfast?','Would you like tea or juice today?','What can we buy for £5?','Do you like milk in coffee?','And you? • With milk? • How much is that?']))
+    add('role','Speaking','A café for two','9 min', menu
         + reading('Round 1 • Customer', 'У вас £8. Закажите два напитка и еду. Уточните цену и попросите чек.',
                   ['I’d like …, please. / How much is that? / To go, please.'])
         + reading('Round 2 • Barista', 'Поменяйтесь ролями. Кофе закончился. Предложите замену, уточните заказ и назовите сумму.',
                   ['Sorry, we have no coffee. / Would you like …? / Anything else? / That’s … pounds.'])
         + lines(ids,['My order …','Total £ …','My new drink …']))
+    add('retry','Try again','A surprise order','5 min',menu
+        + reading('First try','Запиши удачную реплику из первого заказа. Вместе исправьте одну ошибку. Закрой образец.', ['Order a drink and a snack for £6. Ask for the total.'])
+        + '<details><summary>Barista · Только для продавца</summary><p>No cake today. Offer a sandwich. Ask about milk. Wait for the customer to check the price.</p></details>'
+        + lines(z,['My better line…','The new order and price…'])
+        + '<details><summary>Check · Проверь себя</summary><p>Tea or apple juice plus a sandwich costs £6. Coffee plus a sandwich costs £7.</p></details>')
     add('review','Review','Ready for the meeting?','3 min',
         rubric('a','Close the menu. Say three lines.', 'Скажите, что вы любите, что хотите заказать и как спросить цену.')
         + lines(ids,['I like …','I’d like …','How much …?']))
