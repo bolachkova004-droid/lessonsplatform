@@ -142,3 +142,45 @@ body .app-frame .home-intro .kicker{color:#39473d}
 @media(max-height:560px){body .iris-login{padding-block:14px}body .iris-login .iris-login-card{gap:10px;padding-block:20px}}
 @supports not ((backdrop-filter:blur(40px)) or (-webkit-backdrop-filter:blur(40px))){body .iris-login .iris-login-card{background:#fcf8f2f5}}
 @media(prefers-reduced-transparency:reduce){body .iris-login .iris-login-card,body .app-frame .home-intro{background:#fcf8f2}}
+/* Iris motion · settle once, respond locally */
+:root{--ir-ease:cubic-bezier(.22,.74,.23,1);--ir-tap:130ms;--ir-shift:240ms;--ir-read:420ms;--ir-enter:680ms;--ir-depth:1100ms}
+@keyframes ir-rise{from{opacity:.42;translate:0 10px}to{opacity:1;translate:0 0}}
+@keyframes ir-in{from{opacity:.65;translate:0 4px}to{opacity:1;translate:0 0}}
+@keyframes ir-depth{from{opacity:.58;scale:1.04}to{opacity:1;scale:1}}
+@media(prefers-reduced-motion:no-preference){
+ html{scroll-behavior:smooth}
+ :is(.iris-login,.app-frame,.app-sidebar,.hero,.tour,.diagnostic-form,.demo,.faq) :is(.ui-btn,.btn,.link,.rail button,.class-link,.choices-list button,.app-nav button,.field,summary){
+ transition:background-color var(--ir-shift),color var(--ir-shift),box-shadow var(--ir-shift),border-color var(--ir-shift),translate var(--ir-shift) var(--ir-ease),scale var(--ir-tap) var(--ir-ease)}
+ @media(hover:hover) and (pointer:fine){
+ :is(.iris-login,.app-frame,.hero,.tour,.diagnostic-form,.demo) :is(.ui-btn,.btn,.link,.class-link,.rail button,.choices-list button):hover:not(:disabled){translate:0 -2px;box-shadow:0 8px 18px -8px #3e172c4a}
+ }
+ :is(.iris-login,.app-frame,.app-sidebar,.hero,.tour,.diagnostic-form,.demo) :is(.ui-btn,.btn,.link,.class-link,.rail button,.app-nav button,.choices-list button):active:not(:disabled){scale:.986;translate:0 0}
+}
+@media(prefers-reduced-motion:no-preference){
+ body .iris-login:before{animation:ir-depth var(--ir-depth) var(--ir-ease) backwards}
+ body .iris-login .iris-login-card{animation:ir-rise var(--ir-enter) var(--ir-ease) backwards}
+ .iris-login-card :is(h1,p,.field,.ui-btn){animation:ir-in var(--ir-read) var(--ir-ease) 65ms backwards}
+ .iris-login-card p{animation-delay:120ms}
+ .iris-login-card :is(.field,.ui-btn){animation-delay:165ms}
+ .iris-login-card:focus-within,.iris-login-card:focus-within *{animation:none!important}
+ body .app-frame .home-intro:after{animation:ir-depth var(--ir-depth) var(--ir-ease) backwards}
+ .app-frame :is(.screen-heading h1,.home-intro h1,.section-title,.lesson-feature h2){animation:ir-in var(--ir-read) var(--ir-ease) backwards}
+ .app-frame :is(.next-lesson,.t-stat,.lesson-feature){animation:ir-in var(--ir-shift) var(--ir-ease) 55ms backwards}
+ .app-frame :is(.next-lesson,.material-card,.book-card,.t-stat,.book-cover,.lesson-feature img),body .app-nav button{transition:box-shadow var(--ir-shift),background-color var(--ir-shift),color var(--ir-shift),translate var(--ir-shift) var(--ir-ease),scale var(--ir-read) var(--ir-ease)}
+ @media(hover:hover) and (pointer:fine){
+ body .app-nav button:hover{translate:2px 0}
+ .app-frame :is(.next-lesson,.material-card,.book-card):hover{box-shadow:0 14px 36px -22px #50173666}
+ .app-frame :is(.next-lesson,.book-card):hover .book-cover{translate:0 -3px}
+ .app-frame .lesson-feature:hover img{scale:1.012}
+ body .iris-login:before{transition:translate var(--ir-enter) var(--ir-ease)}
+ body .iris-login:has(.iris-login-card:hover):before{translate:0 -5px}
+ }
+ @supports (animation-timeline:view()) and (animation-range:exit 0% exit 100%){
+ @keyframes ir-away{from{translate:0 0}to{translate:0 12px}}
+ body .app-frame .home-intro:after{animation:ir-away linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ body .iris-login,body .iris-login *,body .iris-login:before,body .app-frame .home-intro:after,body .app-frame :is(.t-stat,.next-lesson,.lesson-feature,.ui-btn,.book-cover,.material-card,.screen-heading h1),body .app-nav button{animation:none!important;transition:none!important}
+}
