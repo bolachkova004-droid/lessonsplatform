@@ -1,0 +1,102 @@
+/* Iris School by Irene · shared by the classroom and individual student pages.
+   All brand art loads from this origin. Keep the lesson status and subject colours. */
+html:root[data-theme], html:root {
+  --iris-wine:#561935; --iris-rose:#8d506e; --iris-sage:#52644f;
+  --iris-paper:#fcf8f2; --iris-lilac:#f2e8ef;
+  --pink:#671f44; --pink-strong:#501630; --pink-wash:#f0dfe9; --pink-mist:#f9f0f5;
+  --ink:#321e2d; --muted:#665865; --bg:#faf7f4; --line:#e6dce1; --surface:#fff;
+  --hero-a:#501630; --hero-b:#764465; --shadow-card:0 3px 14px #4c12320a;
+  --iris-type:Georgia,'Times New Roman',serif;
+}
+body .app-sidebar,body .app-header{background:var(--iris-paper);border-color:var(--line)}
+body .app-sidebar .app-brand{color:var(--iris-wine);gap:8px;line-height:1}
+body .app-brand svg,body.iris-ny .app-brand:after{display:none}
+body .app-brand:before,body .iris-login .kicker:before{
+ content:"";display:block;width:36px;height:44px;background:url(iris.svg) center/contain no-repeat;flex:none
+}
+body .app-brand .brand-name{font:400 25px/1 var(--iris-type);letter-spacing:-.9px;text-transform:capitalize;white-space:nowrap}
+body .app-brand .brand-by{font:italic 11px/1.15 var(--iris-type);color:var(--iris-rose);text-align:right;letter-spacing:1px;margin-top:3px}
+body .sidebar-label,body .app-breadcrumb>span:first-child,body .screen-heading .kicker,body .home-intro .kicker{color:var(--iris-sage)}
+body .app-nav button.active,body .app-nav button.hw-nav.active{color:var(--iris-wine);background:var(--pink-wash)}
+body .app-nav button:hover,body .app-nav button:focus-visible{background:var(--iris-lilac);color:var(--iris-wine)}
+body .nav-count{color:var(--iris-wine);background:#ecd6e3}
+body .avatar{background:#ebdbe5;color:var(--iris-wine)}
+body .book-cover{background:linear-gradient(145deg,#45122b,#834768)}
+body .app-frame .home-intro{
+ position:relative;isolation:isolate;border-radius:20px;padding:24px clamp(115px,14vw,200px) 25px 28px;
+ background:linear-gradient(112deg,#f6ecec 5%,#f2e8ef 54%,#e5d6e5);border:1px solid #e8d7e1;
+ min-height:162px;overflow-wrap:anywhere
+}
+body .home-intro:after{
+ content:"";position:absolute;z-index:-1;pointer-events:none;right:2%;bottom:0;width:17%;height:100%;
+ background:url(iris.png) no-repeat center 4px;background-size:auto 155%;transform-origin:50% 100%;
+}
+@media(prefers-reduced-motion:no-preference){body .home-intro:after{animation:iris-breeze 6s ease-in-out infinite alternate}}
+@keyframes iris-breeze{from{transform:rotate(-3deg)}to{transform:rotate(2deg)}}
+body .app-frame .home-intro h1,body .screen-heading h1,body .lesson-feature h2,body .iris-login-card h1 {
+ font-family:var(--iris-type);font-weight:400;color:var(--iris-wine);letter-spacing:-.035em;text-wrap:pretty
+}
+body .app-frame .home-intro p{max-width:62ch;color:#554052;line-height:1.55}
+body .app-frame .home-intro .kicker{font-size:11px;letter-spacing:.11em;font-weight:600;line-height:1.5}
+body.iris-ny .home-intro h1:after{content:none}
+body .t-stat b{font:400 32px/1 var(--iris-type);color:var(--iris-wine)}
+body .t-stat:not(.todo):hover,body .t-card:not(.has-todo):not(.is-online):hover{border-color:#b796a5}
+body .t-stat:nth-child(3){background:#f0f4eb}
+body .t-stat:nth-child(4){background:#f7eff6}
+body .iris-login {
+ padding:24px;overflow-y:auto;align-items:flex-start;
+ background:radial-gradient(ellipse at 92% 10%,#efdee9,transparent 58%),linear-gradient(135deg,#fcf8f2,#f7eff3)
+}
+body .iris-login .iris-login-card {
+ margin:auto;position:relative;width:min(460px,100%);background:var(--iris-paper);
+ border:1px solid #e2cedb;border-radius:22px;gap:15px;box-shadow:0 16px 68px #55214212;padding:36px
+}
+body .iris-login .kicker{display:flex;align-items:center;gap:10px;font:400 19px/1.3 var(--iris-type);color:var(--iris-wine);letter-spacing:.12em}
+body .iris-login-card h1{font-size:clamp(29px,4vw,36px);line-height:1.08;margin:12px 0 0}
+body .iris-login-card p{color:#594556}
+body .iris-login-card .field{background:white;border-color:#cdb4c4;color:var(--ink);width:100%;min-width:0}
+body .iris-login .ui-btn{background:var(--iris-wine);border-radius:28px;font-size:16px}
+body .iris-login .ui-btn:hover{background:#763b59}
+@media(min-width:850px){
+ body .iris-login .iris-login-card{transform:translateX(-65px)}
+ body .iris-login .iris-login-card:after{position:absolute;content:"";left:103%;bottom:-12%;height:130%;width:52%;pointer-events:none;background:url(iris.png) no-repeat center/contain}
+}
+@media(max-width:1150px){
+ body .app-brand .brand-name{font-size:22px}
+ body .app-brand:before{width:30px;height:36px}
+}
+@media(max-width:900px){
+ body.locked .app-brand .brand-name{font-size:20px}
+ body.locked .app-brand:before{width:24px;height:29px}
+ body .app-frame .home-intro{padding:18px 92px 20px 20px;min-height:128px}
+ body .home-intro:after{width:76px;background-size:contain}
+}
+@media(max-width:600px){
+ body .app-frame .home-intro{padding:17px 72px 18px 16px;border-radius:16px}
+ body .app-frame .home-intro .kicker{font-size:10px;letter-spacing:.06em}
+ body .home-intro:after{width:60px;background-size:100% auto;background-position:50% 15px}
+ body .app-frame .home-intro h1{font-size:clamp(26px,7vw,32px);line-height:1.12}
+ body .iris-login{padding:16px}
+ body .iris-login .iris-login-card{padding:26px 21px}
+ body .iris-login .kicker{font-size:17px}
+ body .iris-login .iris-login-card:after{content:'';position:absolute;right:10px;top:-37px;width:62px;height:124px;pointer-events:none;background:url(iris.png) center/contain no-repeat;transform:rotate(10deg)}
+ body .t-grid{grid-template-columns:minmax(0,1fr)}
+ body .t-card{min-width:0;overflow-wrap:anywhere}
+}
+@media(max-width:385px){
+ body .app-sidebar .app-brand{gap:4px}
+ body .app-brand .brand-name{font-size:20px}
+ body .app-brand:before{width:23px}
+ body .app-frame .home-intro{padding-right:14px}
+ body .home-intro:after{display:none}
+ body .app-sidebar .mode-button{padding:9px 8px;font-size:11px}
+}
+@media(max-height:520px){body .iris-login .iris-login-card:after{display:none}}
+/* Keep December ornaments above the help and account controls. */
+@media(min-width:1150px){
+ body #iris-garland .ny-hang:before{height:5px}
+ body #iris-garland .ny-hang svg{width:17px;height:17px}
+}
+@media(min-width:601px) and (max-width:849px) and (min-height:560px){
+ body .iris-login .iris-login-card:after{content:'';position:absolute;right:26px;top:-60px;width:75px;height:175px;background:url(iris.png) no-repeat center/contain;pointer-events:none}
+}

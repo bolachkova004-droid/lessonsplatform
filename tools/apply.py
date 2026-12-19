@@ -458,6 +458,11 @@ def main():
     boot_html = open(os.path.join(ROOT, 'tools', 'patches', 'boot.html'), encoding='utf8').read().strip()
     for p, s in pages.items():
         s = apply_hooks(s, p)
+        # Match the public Iris School identity. Only local assets; retain the classroom CSP.
+        iris_theme = '<link rel="icon" type="image/svg+xml" href="assets/iris.svg"><link rel="stylesheet" href="assets/iris-edition-01.css">'
+        if 'assets/iris-edition-' not in s:
+            s = s.replace('</head>', iris_theme + '\n</head>', 1)
+        s = s.replace('name="theme-color" content="#655387"', 'name="theme-color" content="#fcf8f2"', 1)
         # ранние доработки — сразу после библиотеки MQTT
         a, b = s.find(EARLY_START), s.find(EARLY_END)
         if a >= 0 and b > a:
