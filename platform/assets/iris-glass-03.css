@@ -223,3 +223,70 @@ body .app-frame .ui-btn:focus-visible,body .app-nav button:focus-visible{outline
  body .iris-login:after{animation:irisLight 1.65s var(--ir-ease) backwards}
  body .iris-login .iris-login-card{animation:ir-rise .74s var(--ir-ease) backwards}
 }
+/* Iris School by Irene · Petal Comma */
+html:root[data-theme],html:root{--iris-wine:#50132f;--iris-paper:#fcf8f2;--iris-lilac:#f2e5ef;--iris-sage:#52644f;--ink:#33252b;--bg:#faf7f2;--pink:#601d3d;--pink-strong:#50132f;--pink-mist:#f6edf2;--line:#e6dcd8}
+body .iris-login{background:radial-gradient(ellipse at 79% 31%,#ebdae7,transparent 58%),#fcf8f2}
+body .iris-login:before{filter:drop-shadow(8px 18px 22px #53183718);background-size:auto min(94svh,79vw,980px);background-position:calc(50% + min(22vw,350px)) 55%}
+body .iris-login:after{border:0;box-shadow:none;background:none;content:none}
+body .iris-login .iris-login-card{background:#fffcf6bf;box-shadow:0 24px 75px -35px #581f433b,inset 0 1px #fff;border:1px solid #fff9}
+body .iris-login .kicker{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;gap:0 9px;width:max-content;text-align:left;align-items:end;text-transform:capitalize;font:400 0/1 Georgia,serif;letter-spacing:0;color:var(--iris-wine)}
+body .iris-login .kicker:before{grid-area:1/1/3/2;align-self:center;width:35px;height:46px}
+body .iris-login .kicker:after{content:"Iris School";font:400 27px/1 Georgia,serif;letter-spacing:-.05em;grid-area:1/2}
+body .iris-login .iris-login-card h1{color:var(--iris-wine);font-family:var(--iris-type);letter-spacing:-.033em}
+body .iris-login .iris-login-card h1:before{content:"by Irene";display:block;width:154px;text-align:right;font:italic 17px/1 Georgia,serif;letter-spacing:-.03em;color:var(--iris-wine);margin:-36px 0 28px}
+body .iris-login .ui-btn{background:var(--iris-wine);border-radius:40px}
+body .iris-login-card .field{border-color:#d6c1cc;background:#fff9}
+body .app-sidebar .app-brand .brand-name{color:var(--iris-wine);letter-spacing:-.045em}
+body .app-sidebar .app-brand .brand-by{font:italic 15px/1 Georgia,serif;letter-spacing:-.025em;color:var(--iris-wine);text-transform:lowercase}
+body .app-sidebar .app-brand .brand-by:after{content:"by Irene";font:italic 15px/1 Georgia,serif;text-transform:none}
+body .app-sidebar .app-brand .brand-by{display:block;font-size:0}
+body .app-frame .home-intro{background:linear-gradient(110deg,#f6edf2,#ebdae9);border:1px solid #e6d4e0;overflow:hidden}
+body .app-frame .home-intro:after{display:block;background:url(iris.png) no-repeat center 8% /auto 203%;width:21%;right:0;opacity:.92}
+body .app-frame .home-intro h1,body .app-frame .screen-heading h1,body .app-frame .lesson-feature h2,body .section-title{color:var(--iris-wine);font-family:var(--iris-type);font-weight:400}
+body .home-intro p{max-width:56ch}
+body .app-frame .home-intro h1 .wave,body .app-frame .games-hero-pic{animation:none}
+body .app-frame .next-lesson{background:#fffaf6;border-left:0;border-color:#e4d7d9}
+body .app-frame .book-cover,body .app-frame .games-hero{color:#fff7ec;background:linear-gradient(105deg,#44112bf9 23%,#49112cd9 59%,#49112c55),url(iris.png) no-repeat right 7% / auto 245%,#57132f}
+body .app-frame .book-cover:before{content:none}
+body .app-frame .book-cover strong,body .app-frame .games-hero b{font:400 24px/1.14 var(--iris-type);letter-spacing:-.02em;color:#fff8f1}
+body .app-frame .games-hero span{color:white;opacity:1}
+body .app-frame .material-card{background:#fffdf9;border-color:var(--line)}
+body .app-frame .material-card:nth-child(3n+1){background:linear-gradient(148deg,#fffdfa,#eee4ef)}
+body .app-frame .material-card:nth-child(3n){background:linear-gradient(158deg,#fffdf6,#e4eadf)}
+body .app-frame .lesson-feature p,body .app-frame .material-card p{font-size:14px;line-height:1.55}
+body .app-frame .t-stat:nth-child(3):not(.todo){background:#edf1e9}
+body .app-frame .t-stat:nth-child(4):not(.todo){background:#f5ebf3}
+body .app-frame .word-row .word-en{color:var(--iris-wine)}
+body .help-card summary:before,body .app-frame .hint-panel:before{content:"";display:inline-block;background:url(iris-comma.svg) center/contain no-repeat;width:15px;height:20px;vertical-align:middle;margin-right:8px}
+body .help-card details[open] summary:before{transform:rotate(-18deg)}
+body .help-card{background:#fffaf4;color:#35162a}
+body .help-card summary{min-height:34px;padding-block:6px;color:var(--iris-wine)}
+body .help-card details p{line-height:1.55}
+body .app-nav button.active{background:#f4e5ee}
+@media(max-width:820px){
+ body .iris-login{background:radial-gradient(ellipse at 78% 6%,#ead3e6,transparent 59%),#fcf8f2}
+ body .iris-login:before{background-position:calc(50% + 15vw) max(10px,calc(46svh - 365px));background-size:auto min(76svh,143vw,670px)}
+ body .iris-login .iris-login-card{padding:24px;background:#fffcf6dd}
+ body .iris-login .iris-login-card h1:before{margin-top:-33px;margin-bottom:26px}
+ body .app-frame .home-intro{padding-right:clamp(74px,23vw,126px)}
+ body .app-frame .home-intro:after{background-size:100% auto;background-position:50% 25%;right:1%}
+}
+@media(max-height:550px){body .iris-login .iris-login-card h1:before{margin-top:-30px}}
+@media(prefers-reduced-motion:no-preference){
+ .help-card details[open] p{animation:ir-in .32s var(--ir-ease)}
+ body .help-card summary:before{transition:transform .32s var(--ir-ease)}
+}
+body .app-frame{background:linear-gradient(170deg,#fcf8f2,#faf7f2 390px)}
+body .app-frame .app-header{background:#fcf8f2ee;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+body .app-frame .hint-panel{background:#f6edf3;border-color:#e5d6de;color:#421932}
+body .app-frame .hint-panel:before{display:block;width:auto;height:auto;content:"And then?";background-position:0 50%;background-size:16px 21px;padding-left:23px;margin-bottom:9px;color:#50132f;font:italic 20px/1.3 Georgia,serif}
+body .app-frame .help-btn{background:#fffcf6;border:1px solid #e6d9db;color:#50132f}
+body #iris-garland .ny-rib{height:2px;background:#561935;animation:none}
+body #iris-garland .ny-bow,body #iris-garland .ny-hang{display:none}
+body .adv-banner{background:linear-gradient(120deg,#f3f4ea,#e2e8de);border:1px solid #d6dfd0;box-shadow:none;padding:18px;border-radius:16px}
+body .adv-banner:after,body .adv-banner:before,body .adv-banner .adv-b-parade{display:none}
+body .adv-banner .adv-b-kick,body .adv-banner .adv-b-txt small{color:#4d604c}
+body .adv-banner .adv-b-txt b{color:#304332}
+body .adv-banner .adv-b-btn{background:#394e3d;color:#fffaf4;box-shadow:none;animation:none}
+body .app-frame .home-intro .kicker{color:#663250}
+@media(min-width:821px){body .iris-login .iris-login-card{transform:translateX(-16vw)}}
