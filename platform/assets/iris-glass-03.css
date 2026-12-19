@@ -12,7 +12,7 @@ body .app-sidebar,body .app-header{background:var(--iris-paper);border-color:var
 body .app-sidebar .app-brand{color:var(--iris-wine);gap:8px;line-height:1}
 body .app-brand svg,body.iris-ny .app-brand:after{display:none}
 body .app-brand:before,body .iris-login .kicker:before{
- content:"";display:block;width:36px;height:44px;background:url(iris-comma.svg) center/contain no-repeat;flex:none
+ content:"";display:block;width:36px;height:44px;background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ijk5IDM0NyAyNDcgMzI0IiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0ibmFtZSI+Cjx0aXRsZSBpZD0ibmFtZSI+SXJpcyBTY2hvb2wgYnkgSXJlbmUgwrcg0JvQtdC/0LXRgdGC0L7Qui3Qt9Cw0L/Rj9GC0LDRjzwvdGl0bGU+CjxwYXRoIGZpbGw9IiM1QTExMzkiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTEwNCA2NjVDMTcyIDY1OSAyNDUgNTc1IDIxMyA1MDdDMjAxIDQ4MSAxNzYgNDgyIDE1OSA0NjlRMTQ1IDQ2MiAxNTAgNDUxUTE0MiA0NDkgMTUwIDQzOFExNDMgNDMwIDE1MyA0MjJRMTQ1IDQxMyAxNTYgNDA1UTE0OSAzOTcgMTU5IDM5M1ExNTUgMzg1IDE2OCAzODRRMTgwIDM4MSAxODQgMzY4UTE4NiAzNjQgMTk0IDM2NVExOTggMzU1IDIxNCAzNThRMjI4IDM0OSAyMzkgMzU1UTI1MSAzNTAgMjYxIDM1OVEyNjcgMzY3IDI4MyAzNjRRMjkxIDM2MiAyOTYgMzcxUTMxMCAzNzIgMzE1IDM4NEMzMzggNDAzIDM0MiA0MjcgMzM4IDQ1NUMzMzUgNDg3IDMxOSA1MTYgMzAwIDU0NUMyNTQgNjEwIDE2NSA2NjkgMTA0IDY2NVoKTTI3NiA0MjBDMzI1IDQ4MyAyNzkgNTc5IDIwNCA2MjJDMjc0IDU3NSAzMDYgNDc5IDI3NiA0MjBaCk0yNTAgNDYzQzI3NyA1MTQgMjQ1IDU3NCAyMDcgNjA2QzI0MCA1NjcgMjYyIDUxOSAyNTAgNDYzWiIvPgo8L3N2Zz4K) center/contain no-repeat;flex:none
 }
 body .app-brand .brand-name{font:400 25px/1 var(--iris-type);letter-spacing:-.9px;text-transform:capitalize;white-space:nowrap}
 body .app-brand .brand-by{font:italic 11px/1.15 var(--iris-type);color:var(--iris-rose);text-align:right;letter-spacing:1px;margin-top:3px}
@@ -257,7 +257,7 @@ body .app-frame .lesson-feature p,body .app-frame .material-card p{font-size:14p
 body .app-frame .t-stat:nth-child(3):not(.todo){background:#edf1e9}
 body .app-frame .t-stat:nth-child(4):not(.todo){background:#f5ebf3}
 body .app-frame .word-row .word-en{color:var(--iris-wine)}
-body .help-card summary:before,body .app-frame .hint-panel:before{content:"";display:inline-block;background:url(iris-comma.svg) center/contain no-repeat;width:15px;height:20px;vertical-align:middle;margin-right:8px}
+body .help-card summary:before,body .app-frame .hint-panel:before{content:"";display:inline-block;background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ijk5IDM0NyAyNDcgMzI0IiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0ibmFtZSI+Cjx0aXRsZSBpZD0ibmFtZSI+SXJpcyBTY2hvb2wgYnkgSXJlbmUgwrcg0JvQtdC/0LXRgdGC0L7Qui3Qt9Cw0L/Rj9GC0LDRjzwvdGl0bGU+CjxwYXRoIGZpbGw9IiM1QTExMzkiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTEwNCA2NjVDMTcyIDY1OSAyNDUgNTc1IDIxMyA1MDdDMjAxIDQ4MSAxNzYgNDgyIDE1OSA0NjlRMTQ1IDQ2MiAxNTAgNDUxUTE0MiA0NDkgMTUwIDQzOFExNDMgNDMwIDE1MyA0MjJRMTQ1IDQxMyAxNTYgNDA1UTE0OSAzOTcgMTU5IDM5M1ExNTUgMzg1IDE2OCAzODRRMTgwIDM4MSAxODQgMzY4UTE4NiAzNjQgMTk0IDM2NVExOTggMzU1IDIxNCAzNThRMjI4IDM0OSAyMzkgMzU1UTI1MSAzNTAgMjYxIDM1OVEyNjcgMzY3IDI4MyAzNjRRMjkxIDM2MiAyOTYgMzcxUTMxMCAzNzIgMzE1IDM4NEMzMzggNDAzIDM0MiA0MjcgMzM4IDQ1NUMzMzUgNDg3IDMxOSA1MTYgMzAwIDU0NUMyNTQgNjEwIDE2NSA2NjkgMTA0IDY2NVoKTTI3NiA0MjBDMzI1IDQ4MyAyNzkgNTc5IDIwNCA2MjJDMjc0IDU3NSAzMDYgNDc5IDI3NiA0MjBaCk0yNTAgNDYzQzI3NyA1MTQgMjQ1IDU3NCAyMDcgNjA2QzI0MCA1NjcgMjYyIDUxOSAyNTAgNDYzWiIvPgo8L3N2Zz4K) center/contain no-repeat;width:15px;height:20px;vertical-align:middle;margin-right:8px}
 body .help-card details[open] summary:before{transform:rotate(-18deg)}
 body .help-card{background:#fffaf4;color:#35162a}
 body .help-card summary{min-height:34px;padding-block:6px;color:var(--iris-wine)}
@@ -290,3 +290,19 @@ body .adv-banner .adv-b-txt b{color:#304332}
 body .adv-banner .adv-b-btn{background:#394e3d;color:#fffaf4;box-shadow:none;animation:none}
 body .app-frame .home-intro .kicker{color:#663250}
 @media(min-width:821px){body .iris-login .iris-login-card{transform:translateX(-16vw)}}
+:root{--iris-01:#FCF8F3;--iris-02:#450E28;--iris-03:#5A1139;--iris-04:#E8D2E8;--iris-05:#3A0D21;--iris-06:#FCF3E6;--iris-07:#525F43;}
+html:root[data-theme],html:root{--ink:var(--iris-02);--bg:var(--iris-01);--iris-wine:var(--iris-03);--iris-paper:var(--iris-01);--iris-lilac:var(--iris-04);--iris-sage:var(--iris-07);--pink:var(--iris-03);--pink-strong:var(--iris-05);--pink-wash:var(--iris-04)}
+body .iris-login,body .app-frame,body .app-frame .app-header,body .app-sidebar{background:var(--iris-01)}
+body .iris-login:before{filter:none}
+body .iris-login .iris-login-card{background:var(--iris-01);border:1px solid #450e2826;border-radius:20px;box-shadow:0 12px 48px -30px #3a0d2133;backdrop-filter:none;-webkit-backdrop-filter:none}
+body .iris-login .kicker,body .iris-login .iris-login-card h1:before,body .app-sidebar .app-brand .brand-name,body .app-sidebar .app-brand .brand-by,body .iris-login .iris-login-card h1,body .iris-login .iris-login-card p{color:var(--iris-02)}
+body .iris-login .ui-btn{background:var(--iris-03);color:var(--iris-01)}
+body .iris-login .ui-btn:hover{background:var(--iris-05)}
+body .app-frame .home-intro,body .app-nav button.active,body .app-nav button.hw-nav.active{background:var(--iris-04);color:var(--iris-02);border-color:transparent}
+body .app-frame .home-intro h1,body .app-frame .home-intro p,body .app-frame .screen-heading h1,body .app-frame .lesson-feature h2,body .section-title,body .t-stat b{color:var(--iris-02)}
+body .app-frame .games-hero,body .app-frame .book-cover{background:linear-gradient(90deg,var(--iris-05) 28%,#3a0d21a6),url(iris.png) no-repeat right 6%/auto 220%,var(--iris-05);color:var(--iris-01)}
+body .app-frame .material-card,body .app-frame .material-card:nth-child(3n),body .app-frame .material-card:nth-child(3n+1),body .app-frame .t-stat:not(.todo),body .app-frame .next-lesson,body .help-card{background:var(--iris-01);border-color:#450e2829;box-shadow:none}
+body .app-frame .hint-panel,body .adv-banner{background:var(--iris-06);color:var(--iris-02)}
+body .app-frame .hint-panel:before{content:"";display:inline-block;width:16px;height:21px;padding:0;vertical-align:middle;margin:0 7px 0 0}
+body .adv-banner .adv-b-btn{background:var(--iris-07);color:var(--iris-01)}
+body .adv-banner .adv-b-kick,body .adv-banner .adv-b-txt small,body .adv-banner .adv-b-txt b{color:var(--iris-07)}
