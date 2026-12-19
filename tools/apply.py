@@ -459,7 +459,8 @@ def main():
     for p, s in pages.items():
         s = apply_hooks(s, p)
         # Match the public Iris School identity. Only local assets; retain the classroom CSP.
-        iris_theme = '<link rel="icon" type="image/svg+xml" href="assets/iris.svg"><link rel="stylesheet" href="assets/iris-edition-01.css">'
+        iris_theme = '<link rel="icon" type="image/svg+xml" href="assets/iris-comma.svg"><link rel="stylesheet" href="assets/iris-edition-02.css">'
+        s = s.replace('assets/iris-edition-01.css', 'assets/iris-edition-02.css').replace('assets/iris.svg', 'assets/iris-comma.svg')
         if 'assets/iris-edition-' not in s:
             s = s.replace('</head>', iris_theme + '\n</head>', 1)
         s = s.replace('name="theme-color" content="#655387"', 'name="theme-color" content="#fcf8f2"', 1)
