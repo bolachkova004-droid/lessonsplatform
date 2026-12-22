@@ -18,7 +18,7 @@ def build():
         sid = 'ax1d-' + key
         secs.append((sid, label, section(sid, label, heading, minutes, body)))
 
-    add('start', 'Warm-up', 'Where is the café?', '5 min',
+    add('start', 'Warm-up', 'Where is the café?', '4 min',
         reading('Back at the conference', 'Вспомните маршрут из урока 1C.',
                 ['It’s 9:40. The meeting is at ten in Room 6. The café is opposite the entrance. Room 6 is next to the lift on the first floor.',
                  'Emma is at the entrance. Help her find the café and Room 6.'])
@@ -35,13 +35,18 @@ def build():
     menu = reading('Conference Café', 'Цены за одну порцию',
                    ['Tea £2  ·  Coffee £3  ·  Apple juice £2',
                     'Cheese sandwich £4  ·  Cake £3  ·  Milk is free.'])
-    add('words', 'Vocabulary', 'What’s on the menu?', '5 min',
+    add('words', 'Vocabulary', 'What’s on the menu?', '4 min',
         rubric('a', 'Listen, repeat and turn the cards over.', 'Послушайте и повторите. Нажмите на карточку, чтобы увидеть перевод.')
         + bank('1D', 'At the café', cards) + menu
         + ex_select(ids, [('Яблочный сок', 'apple juice', ['milk', 'tea', 'apple juice'], ''),
                           ('С собой', 'to go', ['to go', 'tea', 'cake'], ''),
                           ('Чек', 'receipt', ['coffee', 'receipt', 'milk'], ''),
                           ('Молоко', 'milk', ['milk', 'cake', 'sandwich'], '')]))
+    from kit import ex_gaps
+    add('lex','Word practice','At the counter','4 min',
+        rubric('a','Read and complete.', 'Впишите слова без подсказки из меню. Затем прочитайте заказ.')
+        + ex_gaps(Ids('ax1d-lex'),[('A cup of','tea',', please.','чай'),('Black','coffee',', please.','кофе'),('No','milk',', thank you.','молоко'),('A cheese','sandwich',', please.','сэндвич'),('A glass of','apple juice',', please.','яблочный сок'),('A piece of','cake',', please.','пирожное'),('Two teas','to go',', please.','с собой'),('Can I have a','receipt','?','чек')])
+        + rubric('b','Test the barista.', 'Закажите два пункта по памяти. Исправьте одну ошибку в ответе продавца.'))
     dialogue = [('f', 'Good morning. What would you like?'),
                 ('m', 'I’d like a coffee and a cheese sandwich, please.'),
                 ('f', 'Would you like milk in your coffee?'),
@@ -70,7 +75,7 @@ def build():
                           ('How much', 'is', ['are', 'is'], 'the cake?'),
                           ('How much', 'are', ['is', 'are'], 'two coffees?'),
                           ('I would', 'like', ['like', 'likes'], 'a sandwich.')]))
-    add('sound','Pronunciation','Listen for the little d','5 min',
+    add('sound','Pronunciation','Listen for the little d','3 min',
         listening('ax1d-pair', [('m','I like coffee.'), ('m','I’d like a coffee.'), ('f','I’d like a tea, please.'), ('f','I like tea.')],
                   'A preference or an order?', names={'m':'Alex','f':'Emma'})
         + rubric('a','Which lines are orders?', 'В каких двух репликах делают заказ? Повторите их, затем замените напиток.')
@@ -88,7 +93,7 @@ def build():
         + lines(ids,['Excuse me, I didn’t order …']))
     z = Ids('ax1d-more')
     from kit import ex_gaps, ex_order, say_list
-    add('practice','Practice','My usual breakfast or today’s order?', '6 min',
+    add('practice','Grammar practice','My usual breakfast or today’s order?', '6 min',
         reading('Every day → today','Обычно говорим I like. Для заказа сейчас используем I’d like. После would ставим like без окончания.', ['I like juice, but today I’d like tea.','Would you like milk? Yes, please. / No, thank you.'])
         + ex_gaps(z,[('I would','like','a sandwich, please.','like'),('How much','are','two teas?','be'),('How much','is','the juice?','be'),('Would','you','like milk?','ты')])
         + ex_order(z,[(['tea','I’d','a','like'],'I’d like a tea'),(['like','you','Would','milk'],'Would you like milk')])
