@@ -32,6 +32,32 @@ pasha|Choose the pattern required by the reporting verb. Admit takes -ing, refus
 darya|Move the point of contrast into focus. What + clause + is or was introduces the key idea. It was + focus + that or who singles out a cause or person. Keep the rest of the sentence consistent with the facts.|Whose contribution is being missed?|What the class needs [is] time.~be, present singular|It was the noise [that] distracted us.~link with that|What she needed was a pause|What counts as participation besides speaking?|How could a score change behaviour?|Whose voice might your solution still exclude?|You recorded two spoken answers and six written ideas. Argue for a transparent score.|You know four classmates used those ideas. Ask how influence is measured and propose an alternative.|The class rejects public rankings. Agree on two private indicators and emphasise the key change.|What matters most is the effect.|It was the written note that changed my mind.""".splitlines())}
 
 
+CONTEXT = {row[0]:row[1:] for row in (line.split('|') for line in """pelageya|The blue _ sells scarves.|We play games at the school _.|Put this _ around your neck.|My hands are cold. I need _ gloves.|It only costs £1. It’s very _.|Win the game and get a _!
+mussa|Чай → _|Кофе → _|Белое молоко → _|Сахар → _|Вода → _|Tea, _.
+alexey|Meet me at the main _.|Take the _ to floor ten.|Walk up the _.|The café is _ the lift, right beside it.|The bank is _ the hotel, across the street.|Room 6 is on the first _.
+irina|Step outside onto the _.|We have a sea _.|No noise here. It’s _.|Is a room _ tonight?|Swim in the hotel _.|Use the _ to open your door.
+varya|Can I _ your club?|Put the _ on the wall.|Where can I _ for the show?|I’m too _ to speak in public.|Our last practice is the dress _.|The actors walk onto the _.
+olya|Use _ to make bread.|Spread _ on toast.|Cut a _ of bread.|Open a _ of jam.|How many eggs are _ after breakfast?|Can I take your _?
+efim|Play the short video _.|Stop at the very first _.|To show the end first, _ the video.|Please _ it to our class site.|Use this app to _ the sound.|The shadow gives us a _.
+vladimir|I work the night _.|Can you _ for me on Friday?|Are you _ at noon?|Can we _ the call to Tuesday?|Send a calendar _.|Please _ your booking by email.
+vika|The waves reach the _.|The animal with horns is a _.|He works on a ship. He is a _.|Where can I _ this treasure?|I believe him. I _ him.|We row a small _.
+sasha|Let’s test it in a two-week _.|Monday is my _.|Too many tasks increase our _.|Friday is the final _.|Staff answered an anonymous _.|It’s hard to _ a generous offer.
+yulia-k|The radio host thanked the _.|She sang at the _.|Don’t _ the two phone numbers.|Did you _ their conversation by accident?|Do you _ this voice?|I missed my _ to sing.
+olya-b1|The coat has a silk _.|Put the letter in an _.|The way she writes is familiar. I know her _.|The wax _ was broken.|The sender forgot to include a _.|Ask for _ before opening it.
+sasha-b1|We ordered a _ instead of cooking.|We ate yesterday’s _ for lunch.|Can you _ the plan for a month?|I want to _ sugar without giving it up.|Keep the _ to prove what you paid.|Bake a _ of biscuits.
+ekaterina|The company advertised a _.|Each _ gets an interview.|Trees provide _ on hot days.|Ask a local _ who lives here.|A driving licence is a job _.|Where can I _ for the job?
+iola|Can I _ my bottle here?|Turn off the _ after use.|Wait in the _ behind me.|Please complete the student _.|Reusable bottles reduce plastic _.|Keep a _ bottle in your bag.
+milana|Test the first working _.|Water escapes through a tiny _.|Hold the cup by its _.|The model is on _ in the hall.|How can we _ this design?|The main _ is its weight.
+marina|The colours have _ over time.|Read the _ below the photo.|Who is standing in the _ behind us?|Can I order a paper _ of this photo?|Did you _ the date in the corner?|Who does this photo _?
+ksenia|The only _ saw the thief.|Pack your clothes in a _.|Write your name on the luggage _.|The train leaves from _ six.|Keep your personal _ with you.|Show your ticket to _ your bag.
+alina-2|If this fails, we need a _.|Let’s _ two teams.|Check the sound _ before the show.|Can everyone _ in the game?|We might _ time before the last round.|Book the room _ to avoid delays.
+zakhar-mikhail|Can we trust this source? Is it _?|The camera recorded raw _.|A leading question can act as a _.|These two statements _ each other.|What do you _ about the ending?|Can you _ your claim with evidence?
+dmitry|Speed versus accuracy is a _.|We need a _ to restore the previous version.|Can you _ the total cost?|Don’t _ the hidden costs.|Keep a _ fund for emergencies.|What was the final _ of the vote?
+alexey-b2|The painting’s _ to a famous artist is disputed.|The ownership history is its _.|Several assistants worked in the artist’s _.|The dealer must _ any conflict of interest.|The original is safe. This is a _.|A technically true caption can still be _.
+pasha|Her first-hand _ differed from the report.|The call that changed everything was a _.|How did the film _ the crew?|Please _ my name from the credits.|He was _ to speak at first.|Did they _ checking the final edit?
+darya|We need a fair measure of class _.|Let pupils _ their answers before speaking.|A short question can be a useful _.|Feedback from a classmate is _ feedback.|Fear can be a _ to speaking.|Who would like to _ and speak next?""".splitlines())}
+
+
 def build_one(block):
     (head, warm, lexicon, script, heard, article, read, rule, drills,
      speaking, homework) = block.strip().splitlines()
@@ -46,7 +72,8 @@ def build_one(block):
     topic, explanation, example = rule.split('|')
     mission, support, phrases = speaking.split('|')
     words = [tuple(w.split(':')) for w in lexicon.split(';')]
-    cards = [(w, '', r, '', '') for w, r in words]
+    contexts = CONTEXT[owner]
+    cards = [(w, '', r, line.replace('_',w), '') for (w,r),line in zip(words,contexts)]
     meta = dict(id=lid, owner=owner, code=code, title=title, level=level,
                 category=title, minutes='25 min' if starter else '60 min',
                 grammar=topic, date='2026-12-15', draft=False,
@@ -65,6 +92,8 @@ def build_one(block):
             duration = 'Bonus · 2 min' if starter else 'Bonus · 12 min'
         if owner == 'pelageya':
             duration = {'start':'3 min','words':'4 min','listen':'5 min','read':'4 min','discuss':'3 min','retry':'5 min'}.get(key,duration)
+        if key in (('start','words') if starter else ('start','voice','talk','lab','mission','discuss')) and 'Bonus' not in duration:
+            duration = str(int(duration.split()[0])-1)+' min'
         sid = prefix + '-' + key
         secs.append((sid, label, section(sid, label, heading, duration, body)))
 
@@ -127,7 +156,19 @@ def build_one(block):
         answer, after = end.split(']')
         return before.strip(), answer, after.strip(), hint
     chunks = model.split()
-    add('lab', 'Practice', topic, mins(6,2),
+    tasks = []
+    for i in [3,0,5,2,1,4]:
+        before, after = contexts[i].split('_')
+        word = words[i][0]
+        tasks.append((before.strip(),word,[word,words[(i+2)%6][0],words[(i+3)%6][0]],after.strip()))
+    add('lex','Word practice','Use the words', '2 min' if starter else '5 min',
+        rubric('a','Choose the missing word.',lang('Выбери слово. Прочитай фразу целиком.',''))
+        + ex_select(z,tasks)
+        + ('' if starter else rubric('b','Now write the words from memory.',lang('Вспомни слова без вариантов. Остальные строки можно оставить на повторение.',''))
+           + ex_gaps(z,[(contexts[i].split('_')[0].strip(),words[i][0],contexts[i].split('_')[1].strip(),words[i][1]) for i in [4,1,3]]))
+        + reading('Your turn',lang('Закрой слова. Учитель угадывает. Потом поменяйтесь ролями.', 'Describe a word without naming it. Swap and use the answer in a new sentence.'),
+                  ['Tea or coffee? • With milk?'] if starter else ['I wear it around my neck. What is it?', 'You can win it. What is it?', 'Now choose another word. Give two clues.'] if owner=='pelageya' else [contexts[0].replace('_',words[0][0]),contexts[2].replace('_',words[2][0])]))
+    add('lab', 'Grammar practice', topic, mins(6,2),
         reading('Look again', lang('Найди отличие. Объясни выбор, затем открой подсказку.', 'Find the difference. Explain your choice before opening the hint.'), [correct[0], correct[1]])
         + reveal('Hint · Подсказка',[focus])
         + rubric('a','Complete both lines.', 'Впиши пропуски. Можно сначала сказать вслух.' if basic else '')
@@ -183,6 +224,13 @@ def build_one(block):
                 mc(z('m'),'How much is the blue bag?', ['£4','£2','£3']),
                 mc(z('m'),'How much money does Mia have at the end?', ['£1','£2','£3'])])
             + rubric('b','Now you have £5. Ask for a different bag.', 'Поменяйтесь ролями. У тебя теперь £5. Закажи другую сумку и проверь сдачу.'))
+        add('challenge','Grammar game','Beat the seller','Bonus · 7 min',
+            reading('🧸 £7   ·   🐰 £5   ·   🐭 £2','Продавец путает цены. Исправь его и назови самый дешёвый подарок.',[
+                'Seller • The bear is cheaper than the rabbit. The mouse is the most expensive toy.',
+                'You • Wait! The bear is … The mouse is …'])
+            + ex_gaps(z,[('The bear is','more expensive','than the rabbit.','expensive'),('The mouse is the','cheapest','toy.','cheap'),('The rabbit is','cheaper','than the bear.','cheap'),('The bear is the','biggest','toy in my shop.','big'),('This is the','best','present for me.','good')])
+            + reveal('Check · Проверь себя',['more expensive · cheapest · cheaper · biggest · best'])
+            + rubric('b','Now you are the seller.', 'Нарисуй три игрушки и придумай цены. Скажи две правдивые фразы и одну неверную. Учитель ищет ошибку.'))
         add('magic','Guessing game','My secret present','Bonus · 5 min',
             reading('⭐ £1   ·   🍰 £4   ·   🧣 £9', 'Загадай подарок. Не показывай его. Отвечай только Yes или No.', [
                 'Is it cheaper than the cake? Is it the most expensive gift? Is it warm?',
@@ -219,7 +267,7 @@ def build_one(block):
         + send_box())
     case = dict(bad=list(zip(wrong[:3], correct[:3])), ok=correct)
     add('games', 'Games', 'Play and review', 'Bonus', games_block(lid, words, case))
-    route = 'start bridge words listen read grammar lab voice fair discuss mission retry review talk shop magic games hw-prep'.split()
+    route = 'start bridge words lex listen read grammar lab voice fair discuss mission retry review talk shop challenge magic games hw-prep'.split()
     secs.sort(key=lambda item:route.index(item[0][len(prefix)+1:]))
     data, html = lesson(meta, {}, secs, code + ' · Iris School', warm, [level, topic, meta['minutes']])
     return data, html, vocab_of(cards)
