@@ -3,7 +3,59 @@ glossary, dialogue, listening checks, reading, comprehension, grammar,
 practice, speaking task and homework. The first choice is the key before kit shuffles.
 """
 from kit import (Ids, bank, deck, ex_select, games_block, lesson, lines,
-                 listening, mc, reading, rubric, section, send_box, vocab_of)
+                 listening, mc, reading, rubric, section, send_box, vocab_of, ex_gaps, ex_order, say_list)
+
+
+TASKS = {row[0]:row[1:] for row in (line.split('|') for line in """pelageya|Сравниваем два предмета с than. Выбираем один из группы с the. Cheap → cheaper → the cheapest. В big удвой g, в pretty замени y на i. Big → the biggest, pretty → the prettiest. Для expensive берём the most. Good меняется целиком — the best.|What do they buy for Grandma?|The red box is [bigger] than the blue box.~big|Of all three, this is the [prettiest] card.~pretty|This is the most expensive scarf|Which is cheaper, the cake or the scarf?|What is the best gift for a friend? Why?|Would you like one big gift or three small gifts?|You have £6. Buy two different gifts. Ask the prices.|A star is £1, a cake is £4 and a scarf is £9. Tell the buyer only when asked.|The cakes are gone. Offer a £3 book. Buy two different gifts with £6. Check the change.|How much is the cake?|It’s too much. Have you got a cheaper one?
+mussa|Покажите на молоко. With milk — добавьте молоко. Without milk — оставьте чай без молока. На Milk? можно ответить Yes, please или No, thank you.|Milk? Yes or no?|С сахаром → Tea [with] sugar.~с|Без молока → Coffee [without] milk.~без|Tea with milk|Tea or coffee?|Milk?|Sugar?|Tea. No milk. Ask for tea.|Ask “Milk?” and “Sugar?”|No tea. Coffee or water? Swap.|Tea, please.|No, thank you.
+alexey|Одна комната — Where is …? Несколько предметов — Where are …? В ответе поменяй порядок. The stairs are on the left. Для этажа используем on.|Where does Alex want to go?|Where [are] the stairs?~be|Room 8 is [on] the second floor.~предлог|Where is the lift|Where is your English book?|Is your room near the lift?|What is next to your desk?|Find Room 8 and the stairs. Ask two questions.|Room 8 is on floor two. The stairs are next to the café.|The lift is closed. Give a new route.|Where are the stairs?|Is it on the left?
+irina|Начни с предмета. One bed → there is. Two beds → there are. В вопросе is или are выходит вперёд. С any во множественном числе спроси Are there any …?|What does the guest want?|[Are] there any towels?~be|There [is] a small desk.~be|Is there a quiet room|Do you like a big room or a small room?|What is there in your ideal room?|Is a view more important than a quiet night?|Ask about two rooms. You need two beds and a desk.|Room 5 has two beds but no desk. Room 7 has one bed and a desk. You can add a desk to Room 5.|Room 5 is taken. Offer an extra bed instead.|Are there any towels?|Is there a desk too?
+varya|Too ставим перед признаком, если он мешает. Enough стоит после признака, но перед предметом. Big enough for us. Enough chairs for six.|What problem does the club have?|The hall is not big [enough] for us.~достаточно|We have [enough] paint for six posters.~достаточно|The music is too loud|Which club would you try?|When is a group too big?|How can a quiet person help?|You want to join but you cannot speak on stage. Ask about other jobs.|You need a host and a poster designer. Ask about skills before offering a job.|There is no paper. Plan a digital poster or another job.|Is it big enough?|Could I help with the posters?
+olya|Уточни, можно ли посчитать единицы. A few slices, но a little bread. В вопросе how many относится к штукам, how much — к количеству продукта.|How many guests are coming?|We need a [few] cups.~несколько|How [much] butter is left?~сколько|We have a little milk|What is in your fridge?|Which snack can you make in five minutes?|What can you share with friends?|Ask for breakfast for two. One person wants fruit and one wants toast.|You have two apples, a little butter and three slices of bread. Ask how much they need.|There is no butter. Offer a little jam. Agree on portions.|How much milk is left?|Could we have a few slices?
+efim|Если названо законченное время, ставь Past Simple. Для результата сейчас подойдут have или has и третья форма. Сравни I found it yesterday и I’ve just found it.|What looks strange in the video?|I [saw] it last night.~see|She has just [written] a comment.~write|Have you ever edited a video|What have you filmed this week?|When did you last edit a photo?|What can make a video look real?|You filmed a cup falling yesterday. You have already reversed the clip. Keep the trick secret at first.|Ask what happened yesterday and what has changed since then. Guess the trick.|A shadow moves backwards. Explain the clue without showing the video.|When did you film it?|Have you changed the speed?
+vladimir|Для согласованного плана используй am, is или are и глагол с -ing. В вопросе поставь be перед человеком. Укажи день и час, чтобы отличить план от действия сейчас.|What needs to be arranged?|We [are] meeting at noon.~be|Is Dan [joining] us tomorrow?~join|Are you working on Friday|When are you finishing today?|Who are you meeting this week?|What time works for a short call?|Your free slots are 12:00 and 15:00 London time. Ask for a call.|Your clock is two hours ahead of London. You are free from 16:00 to 18:00 local time.|The late call moves 30 minutes later. Confirm both local times.|Are we meeting at three?|Is that your time or mine?
+vika|For отвечает на «как долго», since указывает начало. Для ситуации, которая продолжается, используй have или has и третью форму. I’ve known him since May.|Who is Ben?|Ben has waited [since] Monday.~точка отсчёта|He has lived here [for] six months.~период|How long has Ben been here|What would you take to an island?|How long have you had your favourite book?|Which clue would you trust?|You saw a boat on Monday. You have been on the island for a year. Answer only what you are asked.|Ask when the boat came and how long the witness has lived here. Decide if the story helps.|A second witness saw the boat on Tuesday. Can both be right?|How long have you been here?|Have you seen it since Monday?
+sasha|Would you mind + -ing checks for an objection. No, not at all means yes to the request. Could you takes the base verb. Give a reason and offer an alternative.|What problem would closing on Fridays cause?|Would you mind [covering] lunch?~cover|Could you [swap] shifts?~swap|Would you mind starting early|What makes a request sound fair?|How would you turn down an extra shift?|Who gains most from a shorter week?|You need cover on Monday mornings. Friday afternoons are quiet.|You need Monday mornings off but can work Friday afternoons. Find out when help is needed.|A colleague offers Monday mornings in exchange for Fridays. Confirm all three shifts.|Would you mind covering Monday?|I’m afraid I can’t. Could we swap?
+yulia-k|Choose the past point first. Use had + past participle for an event completed before that point. Had stays the same for every subject. Use Past Simple for the next event.|Why was the timing important?|By noon she had [gone] home.~go|I [called] at six yesterday.~call|They had already closed the studio|Have you ever missed a lucky chance?|What had you done before your last interview?|Which detail makes a story surprising?|You missed the first call because you had left your phone in a taxi. Reveal the taxi only when asked.|Find out why the caller was late and what happened first. Introduce the story in two lines.|A driver had sent a message before the second call. Insert it in the right place.|What had happened before that?|By the time I called back, they had left.
+olya-b1|Keep the question word but put the subject before the verb. Remove do or did. Use if or whether for yes or no questions. Change pronouns to match the speaker.|What do they hope to find?|She asked where I [worked].~work, past|He asked [whether] I knew Vera.~use whether|She asked where the key was|Which old object would you keep?|Who knows your family stories best?|What question would you ask a stranger in an old photo?|You found a map in a coat. Ask where the station was and if the bridge still exists.|The station was beside the mill. The bridge is gone. Answer and report both questions to a relative.|Your relative remembers a second bridge. Ask for a landmark and report the answer.|Do you know where the bridge was?|She asked if it was still there.
+sasha-b1|Count finished results with have + past participle. Highlight ongoing effort with have been + -ing. A time period alone does not determine the form. Ask whether the number or the activity matters.|What habit are they testing?|I have [made] six meals.~make|We have been [tracking] costs.~track|How long have you been cooking|Which habit have you been changing?|What have you achieved so far?|How would you measure success without money?|You have cooked 24 dinners in 30 days. You have been saving receipts but lost six.|Interview the cook. Distinguish meals cooked from money saved. Suggest a headline.|A friend paid for ingredients twice. Revise any savings claim.|How many meals have you made?|How long have you been keeping records?
+ekaterina|A defining clause tells us which person or thing. Who replaces a person, which a thing, where introduces a place with an activity, whose shows possession. Avoid repeating the subject after who.|Which problem could a new job solve?|A guide [whose] bike is red.~possession|A room [where] we can rest.~place|We need someone who listens|Which job should exist in your town?|What skill is hard to test in an interview?|What requirement would you drop?|You need someone who can map quiet streets and work outdoors. Ask for evidence.|You know the area and take clear photos but cannot draw maps. Ask about tools.|The team can lend a mapping app. Rewrite one requirement and decide who qualifies.|We need someone who knows the area.|Could I show you a place where it gets noisy?
+iola|Make the object the new subject. The tense and number go on be. Keep the main verb in its past participle form. Staff clean the taps → The taps are cleaned. Add by only if the agent matters.|What change are they testing?|The filter was [chosen] yesterday.~choose|Results will [be] shared on Monday.~missing auxiliary|The bottles are washed daily|Where is drinking water available at school?|How should students be told about a broken tap?|What would make a trial fair?|You can inspect one tap each morning. You need a clear way to report faults.|You can count bottles on two days. Ask who will clean the tap and when results will be shared.|The tap breaks on day two. Agree on a backup and announce what will be changed.|How often is it checked?|The results will be shared on Friday.
+milana|Use to + verb to describe a person’s goal. Use for + -ing to name the usual function of a tool. A tool for opening jars can also be used to hold a door open.|What was the invention meant to do?|I came to [test] it.~test|A tool for [cutting] paper.~cut|We built it to save space|What do you use in an unusual way?|When is a failed idea useful?|What would you display in a museum of mistakes?|Your folding cup was designed to save space. It leaks at the base. You can change one part.|You need a cup for carrying hot tea. Ask what it was built for and test the design on paper.|The new base adds weight. Decide which visitor can still use it.|What is this part for?|We added it to stop leaks.
+marina|Use was or were + -ing for the scene in progress, Past Simple for the event that interrupts it, and had + past participle to step further back. Return to Past Simple to move forward.|What is uncertain about the photograph?|While I was [packing], I found it.~pack|Someone had [hidden] it years earlier.~hide|The phone rang while I was packing|What helps you date a photo?|What were you doing when you last found something unexpected?|How can two memories disagree?|You found a photo while moving a desk. A neighbour had left a note under it. Reveal the note only if asked.|Ask what was happening and what had happened earlier. Retell the three events.|The note was meant for another family. Invent a new ending and label it as a guess.|What were you doing at the time?|I’d already seen that face.
+ksenia|Say can introduce the message directly. Tell needs a listener. In a past report, is often becomes was and saw can become had seen. Track who I and my refer to before changing tense.|Which detail could identify the bag?|She [told] us it was hers.~tell, past|He had [seen] a label.~see|He said the bag was green|What would identify your bag?|Why might honest witnesses disagree?|Which detail should a clerk keep private?|You saw a green case with a white ribbon. You did not see the owner. Answer questions.|A customer described a blue case with a white ribbon. Ask the witness and report the mismatch.|The owner produces a photo of a green case. Decide what else to verify.|What exactly did she say?|She told me she had seen a ribbon.
+alina-2|For a possible future, use if + present and will + verb for the result. When treats an event as expected. As soon as stresses immediate action. Keep the present in the time clause even when it comes last.|What could disrupt their plan?|If we [lose] time, we’ll skip the break.~lose|We’ll start when she [arrives].~arrive|We will start as soon as everyone arrives|What will you do if a teammate is late?|When is a backup plan essential?|What will happen if you skip the break?|You have twenty minutes and need two eight-minute rounds. Decide how to use four spare minutes.|You need two minutes for instructions and two for feedback. Ask when each starts.|The room opens three minutes late. Keep the end time fixed and explain which activity will change.|What will we do if the room is locked?|We’ll start as soon as it opens.
+zakhar-mikhail|Separate observation from inference. May have + past participle leaves alternatives open. Appears to have points to evidence. If the subject received the action, use to have been + past participle. A lack of proof does not prove the opposite.|What could neither witness verify?|The clip may have [been] edited.~passive auxiliary|She appears to have [left] early.~leave|The sound may have been edited|When does confidence distort memory?|Which missing detail would change your bid most?|What would justify retracting a headline?|You have a photo of the winner at the edge of the stage. Your clock may be fast. Disclose the timing issue when asked.|You have applause on tape, then a voice saying she is gone. Ask what the photo can establish. Draft a joint headline.|The speaker meant an assistant. Reverse roles and challenge the strongest remaining inference.|What would rule that out?|The recording appears to have been cut.
+dmitry|Map cause and consequence separately. An unreal past cause uses had + past participle with would + verb for a current result. An unreal current condition takes a past form with would have + past participle for a missed past outcome.|What does the team risk losing?|If we had tested it, we would [know] now.~know|If we were faster, we would have [met] yesterday’s deadline.~meet|We would be ready now if we had tested it|Which past decision still limits your options?|What would you have done differently with today’s tools?|How much uncertainty warrants a delay?|A delay costs £600. The campaign can be moved once. Ask for the estimated failure cost.|A failure costs £3000. Your estimate is one chance in four. Explain what you would know if you had run another test.|The risk estimate drops to one in ten. Recalculate expected loss and defend a revised decision.|What would we know by now?|If our tools were better, we would have spotted it.
+alexey-b2|Although introduces a clause. Despite takes a noun or -ing form. Even if tests a hypothetical concession. Choose whether the objection is a confirmed fact or only a possibility before choosing the linker.|What could mislead visitors?|Despite [being] a copy, it sold well.~be|[Although] it was labelled, visitors complained.~although or despite|We can disclose the source even if we disagree|When is a replica worth displaying?|What does a label owe its audience?|Could transparency make an exhibit more attractive?|You can prove the object is a replica but the maker is unknown. Seek a precise label.|You want visitors to understand why the replica matters. Ask which facts can be verified.|A donor requests the word original. Agree on a truthful alternative in twelve words.|Even if the donor objects, what must stay?|Despite its age, it is a replica.
+pasha|Choose the pattern required by the reporting verb. Admit takes -ing, refuse takes to + verb and insist takes on + -ing. A report can exaggerate intention. Distinguish declining a request from denying an allegation.|Which part of the interview is contested?|She refused [to] appear.~missing particle|He insisted on [checking] the tape.~check|They admitted missing the warning|Which reporting verb sounds most judgemental?|When does editing change the meaning of consent?|How much context does a trailer need?|The operator agreed to audio only and admitted feeling afraid. Ask for a cut that respects both facts.|You have dramatic footage and need a short trailer. Establish what the operator authorised.|Permission for audio is withdrawn. Propose a silent sequence and report the decision accurately.|What did she actually agree to?|She insisted on checking the final cut.
+darya|Move the point of contrast into focus. What + clause + is or was introduces the key idea. It was + focus + that or who singles out a cause or person. Keep the rest of the sentence consistent with the facts.|Whose contribution is being missed?|What the class needs [is] time.~be, present singular|It was the noise [that] distracted us.~link with that|What she needed was a pause|What counts as participation besides speaking?|How could a score change behaviour?|Whose voice might your solution still exclude?|You recorded two spoken answers and six written ideas. Argue for a transparent score.|You know four classmates used those ideas. Ask how influence is measured and propose an alternative.|The class rejects public rankings. Agree on two private indicators and emphasise the key change.|What matters most is the effect.|It was the written note that changed my mind.""".splitlines())}
+
+
+CONTEXT = {row[0]:row[1:] for row in (line.split('|') for line in """pelageya|The blue _ sells scarves.|We play games at the school _.|Put this _ around your neck.|My hands are cold. I need _ gloves.|It only costs £1. It’s very _.|Win the game and get a _!
+mussa|Чай → _|Кофе → _|Белое молоко → _|Сахар → _|Вода → _|Tea, _.
+alexey|Meet me at the main _.|Take the _ to floor ten.|Walk up the _.|The café is _ the lift, right beside it.|The bank is _ the hotel, across the street.|Room 6 is on the first _.
+irina|Step outside onto the _.|We have a sea _.|No noise here. It’s _.|Is a room _ tonight?|Swim in the hotel _.|Use the _ to open your door.
+varya|Can I _ your club?|Put the _ on the wall.|Where can I _ for the show?|I’m too _ to speak in public.|Our last practice is the dress _.|The actors walk onto the _.
+olya|Use _ to make bread.|Spread _ on toast.|Cut a _ of bread.|Open a _ of jam.|How many eggs are _ after breakfast?|Can I take your _?
+efim|Play the short video _.|Stop at the very first _.|To show the end first, _ the video.|Please _ it to our class site.|Use this app to _ the sound.|The shadow gives us a _.
+vladimir|I work the night _.|Can you _ for me on Friday?|Are you _ at noon?|Can we _ the call to Tuesday?|Send a calendar _.|Please _ your booking by email.
+vika|The waves reach the _.|The animal with horns is a _.|He works on a ship. He is a _.|Where can I _ this treasure?|I believe him. I _ him.|We row a small _.
+sasha|Let’s test it in a two-week _.|Monday is my _.|Too many tasks increase our _.|Friday is the final _.|Staff answered an anonymous _.|It’s hard to _ a generous offer.
+yulia-k|The radio host thanked the _.|She sang at the _.|Don’t _ the two phone numbers.|Did you _ their conversation by accident?|Do you _ this voice?|I missed my _ to sing.
+olya-b1|The coat has a silk _.|Put the letter in an _.|The way she writes is familiar. I know her _.|The wax _ was broken.|The sender forgot to include a _.|Ask for _ before opening it.
+sasha-b1|We ordered a _ instead of cooking.|We ate yesterday’s _ for lunch.|Can you _ the plan for a month?|I want to _ sugar without giving it up.|Keep the _ to prove what you paid.|Bake a _ of biscuits.
+ekaterina|The company advertised a _.|Each _ gets an interview.|Trees provide _ on hot days.|Ask a local _ who lives here.|A driving licence is a job _.|Where can I _ for the job?
+iola|Can I _ my bottle here?|Turn off the _ after use.|Wait in the _ behind me.|Please complete the student _.|Reusable bottles reduce plastic _.|Keep a _ bottle in your bag.
+milana|Test the first working _.|Water escapes through a tiny _.|Hold the cup by its _.|The model is on _ in the hall.|How can we _ this design?|The main _ is its weight.
+marina|The colours have _ over time.|Read the _ below the photo.|Who is standing in the _ behind us?|Can I order a paper _ of this photo?|Did you _ the date in the corner?|Who does this photo _?
+ksenia|The only _ saw the thief.|Pack your clothes in a _.|Write your name on the luggage _.|The train leaves from _ six.|Keep your personal _ with you.|Show your ticket to _ your bag.
+alina-2|If this fails, we need a _.|Let’s _ two teams.|Check the sound _ before the show.|Can everyone _ in the game?|We might _ time before the last round.|Book the room _ to avoid delays.
+zakhar-mikhail|Can we trust this source? Is it _?|The camera recorded raw _.|A leading question can act as a _.|These two statements _ each other.|What do you _ about the ending?|Can you _ your claim with evidence?
+dmitry|Speed versus accuracy is a _.|We need a _ to restore the previous version.|Can you _ the total cost?|Don’t _ the hidden costs.|Keep a _ fund for emergencies.|What was the final _ of the vote?
+alexey-b2|The painting’s _ to a famous artist is disputed.|The ownership history is its _.|Several assistants worked in the artist’s _.|The dealer must _ any conflict of interest.|The original is safe. This is a _.|A technically true caption can still be _.
+pasha|Her first-hand _ differed from the report.|The call that changed everything was a _.|How did the film _ the crew?|Please _ my name from the credits.|He was _ to speak at first.|Did they _ checking the final edit?
+darya|We need a fair measure of class _.|Let pupils _ their answers before speaking.|A short question can be a useful _.|Feedback from a classmate is _ feedback.|Fear can be a _ to speaking.|Who would like to _ and speak next?""".splitlines())}
 
 
 def build_one(block):
@@ -20,7 +72,8 @@ def build_one(block):
     topic, explanation, example = rule.split('|')
     mission, support, phrases = speaking.split('|')
     words = [tuple(w.split(':')) for w in lexicon.split(';')]
-    cards = [(w, '', r, '', '') for w, r in words]
+    contexts = CONTEXT[owner]
+    cards = [(w, '', r, line.replace('_',w), '') for (w,r),line in zip(words,contexts)]
     meta = dict(id=lid, owner=owner, code=code, title=title, level=level,
                 category=title, minutes='25 min' if starter else '60 min',
                 grammar=topic, date='2026-12-15', draft=False,
@@ -32,6 +85,15 @@ def build_one(block):
     secs = []
 
     def add(key, label, heading, duration, body):
+        times = dict(start=(4,2),words=(5,2),listen=(6,3),read=(6,2),grammar=(6,2),review=(4,2))
+        if key in times:
+            duration = mins(*times[key])
+        if key == 'talk':
+            duration = 'Bonus · 2 min' if starter else 'Bonus · 12 min'
+        if owner == 'pelageya':
+            duration = {'start':'3 min','words':'4 min','listen':'5 min','read':'4 min','discuss':'3 min','retry':'5 min'}.get(key,duration)
+        if key in (('start','words') if starter else ('start','voice','talk','lab','mission','discuss')) and 'Bonus' not in duration:
+            duration = str(int(duration.split()[0])-1)+' min'
         sid = prefix + '-' + key
         secs.append((sid, label, section(sid, label, heading, duration, body)))
 
@@ -45,8 +107,10 @@ def build_one(block):
     def mins(n, short):
         return str(short if starter else n) + ' min'
 
+    focus, gist, *_ = TASKS[owner]
     add('start', 'Lead-in', 'First thoughts', mins(5, 2),
         reading(title, 'Сначала ответьте устно.' if basic else 'Take a minute. Explain your first impression.', [warm])
+        + rubric('b','Try once. Save your first answer for the end.', 'Скажи как умеешь. В конце сравни с первым ответом.' if basic else '')
         + lines(ids, ['Мой ответ…' if basic else 'My first idea…']))
     vocab_test = [(r, w, [w, words[(i+1) % len(words)][0], words[(i+3) % len(words)][0]], '')
                   for i, (w, r) in enumerate(words)]
@@ -61,6 +125,7 @@ def build_one(block):
     add('listen', 'Listening', first + ' &amp; ' + second, mins(9, 4),
         rubric('a', 'Listen once without the text. Then listen again for details.',
                'Послушайте без текста. Затем проверьте детали при втором прослушивании.')
+        + reading('First listen', 'Сначала ответь на один вопрос.' if basic else 'Compare your first impression before listening for details.', [gist])
         + listening(prefix + '-audio', audio, title, names={'f': first, 'm': second})
         + quiz(heard)
         + rubric('b', 'Repeat the last two lines with the same rhythm. Swap roles.', 'Повторите последние две реплики в том же ритме. Поменяйтесь ролями.'))
@@ -73,9 +138,104 @@ def build_one(block):
         correct.append(before + a + after)
         wrong.append(before + b + after)
     add('grammar', 'Grammar', topic, mins(10, 4),
-        reading(topic, explanation, [example])
+        reading('Notice', 'Чем отличаются две фразы?' if basic else 'Spot the change. Explain how it affects meaning.', [correct[0], correct[1]])
+        + reading(topic, explanation, [example, focus])
+        + (reading('Запомни три шага', 'Выбери группу, найди признак и назови победителя.', ['£1, £4, £9 → cheap → The star is the cheapest.', 'Не добавляй most к слову с окончанием -est. Скажи the cheapest или the most expensive.', 'Что дороже торта? Что дороже всего? Задай оба вопроса продавцу.']) if owner == 'pelageya' else '')
         + rubric('a', 'Choose the form. Read the whole line aloud.', 'Выберите вариант и прочитайте фразу целиком.')
         + ex_select(ids, practice))
+    def reveal(label, body):
+        return '<details><summary>' + label + '</summary>' + reading(label, '', body) + '</details>'
+
+    z = Ids(prefix + '-plus')
+    focus, gist, g1, g2, model, q1, q2, q3, arole, brole, twist, cue, reply = TASKS[owner]
+    def lang(ru, en):
+        return ru if basic else en
+    def gap_item(raw):
+        sentence, hint = raw.split('~')
+        before, end = sentence.split('[')
+        answer, after = end.split(']')
+        return before.strip(), answer, after.strip(), hint
+    chunks = model.split()
+    tasks = []
+    for i in [3,0,5,2,1,4]:
+        before, after = contexts[i].split('_')
+        word = words[i][0]
+        tasks.append((before.strip(),word,[word,words[(i+2)%6][0],words[(i+3)%6][0]],after.strip()))
+    add('lex','Word practice','Use the words', '2 min' if starter else '5 min',
+        rubric('a','Choose the missing word.',lang('Выбери слово. Прочитай фразу целиком.',''))
+        + ex_select(z,tasks)
+        + ('' if starter else rubric('b','Now write the words from memory.',lang('Вспомни слова без вариантов. Остальные строки можно оставить на повторение.',''))
+           + ex_gaps(z,[(contexts[i].split('_')[0].strip(),words[i][0],contexts[i].split('_')[1].strip(),words[i][1]) for i in [4,1,3]]))
+        + reading('Your turn',lang('Закрой слова. Учитель угадывает. Потом поменяйтесь ролями.', 'Describe a word without naming it. Swap and use the answer in a new sentence.'),
+                  ['Tea or coffee? • With milk?'] if starter else ['I wear it around my neck. What is it?', 'You can win it. What is it?', 'Now choose another word. Give two clues.'] if owner=='pelageya' else [contexts[0].replace('_',words[0][0]),contexts[2].replace('_',words[2][0])]))
+    add('lab', 'Grammar practice', topic, mins(6,2),
+        reading('Look again', lang('Найди отличие. Объясни выбор, затем открой подсказку.', 'Find the difference. Explain your choice before opening the hint.'), [correct[0], correct[1]])
+        + reveal('Hint · Подсказка',[focus])
+        + rubric('a','Complete both lines.', 'Впиши пропуски. Можно сначала сказать вслух.' if basic else '')
+        + ex_gaps(z,[gap_item(g1),gap_item(g2)])
+        + rubric('b','Build the sentence. Change one detail.', 'Собери фразу. Замени одно слово.' if basic else '')
+        + ex_order(z, [(chunks[2::3]+chunks[1::3]+chunks[::3],model)])
+        + ('' if starter else rubric('c','Cover the examples. Rebuild the missing parts from memory.',lang('Закрой примеры. Вспомни формы без списка вариантов.',''))
+           + ex_gaps(z,[(left,answer,right) for left,answer,options,right in practice[1::2]]))
+        + reveal('Check · Ответы',[row.replace('[','').replace(']','').split('~')[0] for row in (g1,g2)]+[model]+([] if starter else correct[1::2])))
+    add('voice','Useful language','Listen, change, reply',mins(4,2),
+        rubric('a','Listen. Stress the key word. Say it again without looking.',lang('Послушай и повтори. Выдели голосом важное слово.',''))
+        + say_list([(cue,cue),(reply,reply)])
+        + reading('Try it',lang('Выберите одну реплику. Учитель меняет слово, ученик отвечает. Поменяйтесь ролями.', 'Use one line in a short exchange. Your partner must ask for clarification. Reverse roles and paraphrase.'),[phrases])
+        + lines(z,[lang('Моя фраза…','A phrase I want to try…')]))
+    add('discuss','Discussion','What about you?',mins(5,2),
+        reading('Choose one', 'Ответь одним словом или фразой. Теперь спроси учителя.' if starter else lang('Выбери вопрос. Ответь, приведи пример и спроси And you?', 'Choose a question. Give an example, then invite a different view.'),
+            [q1,q2,q3])
+        + ('' if starter else reading('One more round',lang('Ещё вопросы на выбор.', 'Choose a different angle.'),
+             ['Who would you buy a present for?', 'Is the most expensive gift always the best?', 'What can you buy for £5 at this fair?'] if owner=='pelageya' else
+             ['What about you?', 'What else do you need?', 'Can you show me another way?'] if basic else
+             ['Whose perspective is missing?', 'What would be a convincing counterexample?', 'Which detail could you remove without changing your decision?'] if advanced else
+             ['Which part of the story surprised you?', 'What would you ask '+first+'?', 'How would you change the ending?']))
+        + ('' if starter else reading('Follow up',lang('Задай ещё один вопрос по ответу.', 'Summarise the answer before challenging it.'),
+            ['Why? • Can you show me? • And you?' if basic else 'What evidence would reverse your position? • What assumption are we making?' if advanced else 'What happened next? • Could you give me an example? • Would that always work?'])))
+    add('mission','Pair task','Find out and agree',mins(7,3),
+        reading('A + B',lang('Ученик — A, учитель — B. По очереди посмотрите свою карточку и закройте её. Спросите друг друга о том, чего не знаете.', 'Work with a partner or your teacher. Read only your own card and close it. Ask for the missing information. On a shared screen, take turns looking away.'),[
+            'Сделайте заказ и проверьте его.' if starter else lang('Договоритесь и повторите решение вслух.', 'Agree on one answer. Explain which detail from your partner changed your first idea.')])
+        + reveal('A',[arole]) + reveal('B',[brole])
+        + (reveal('Проверка после покупки', ['A cake and a star cost £5. You have £1 left.','После замены торта на книгу проверь сдачу ещё раз.']) if owner == 'pelageya' else '')
+        + lines(z,[lang('Что мы решили…','We agreed that…')]))
+    add('retry','Feedback','Try again',mins(7,3),
+        reading('First attempt', lang('Повтори удачную реплику. Вместе с учителем исправь одну фразу.', 'First check that you understood each other. Quote one useful line, then repair one unclear sentence together.'),[cue,reply])
+        + reading('New situation',lang('Поменяйтесь ролями. Сыграйте ещё раз без подсказок.', 'Swap roles. Hide your notes. Repeat the task with this change.'),[twist])
+        + (reveal('Сверь сдачу после диалога', ['A book and a star cost £4. You have £2 left.']) if owner == 'pelageya' else '')
+        + lines(z,[lang('Теперь я могу сказать…','My improved line…')])
+        + rubric('c','Check',lang('Получилось спросить, понять ответ и ответить самому? Повтори трудную часть.', 'Award one point each for a real question, an accurate paraphrase and a clear outcome. Repeat any missing move.')))
+    if owner == 'pelageya':
+        add('bridge', 'Warm-up', 'Two or three?', '4 min',
+            reading('🧸 Bear £7   ·   🐰 Rabbit £5   ·   🐭 Mouse £2', 'Закрой мышку ладонью. Сравни две игрушки. Теперь открой все три.', [
+                'The rabbit is cheaper than the bear. Which toy is the cheapest of all three?',
+                'Point to a toy. Say its price. Your teacher says the wrong price. Correct it politely.'])
+            + ex_select(z, [('The bear is', 'more expensive', ['more expensive','the most expensive'], 'than the rabbit.'),
+                            ('The mouse is', 'the cheapest', ['cheaper than','the cheapest'], 'of the three.')])
+            + rubric('b','Choose a toy for a friend. Why this one?', 'Выбери игрушку для друга. Скажи I like the … because it is …'))
+        add('fair', 'Listening 2', 'The missing bag', '5 min',
+            rubric('a','Which bag does the girl buy?', 'Сначала послушай и назови цвет. Во второй раз запомни две цены.')
+            + listening(prefix+'-bags', [
+                ('f','Can I have the biggest bag, please?'), ('m','The big red one? Sorry, we have no red bags today.'),
+                ('f','Oh! How much is the blue bag?'), ('m','It’s four pounds. The yellow one is two pounds.'),
+                ('f','I have three pounds. The yellow one, please.'), ('m','Here you are. And here’s one pound back.')],
+                'At the bag stall',names={'f':'Mia','m':'Sam'})
+            + deck('Listen and choose', [mc(z('m'),'Which bag does Mia buy?', ['Yellow','Red','Blue']),
+                mc(z('m'),'How much is the blue bag?', ['£4','£2','£3']),
+                mc(z('m'),'How much money does Mia have at the end?', ['£1','£2','£3'])])
+            + rubric('b','Now you have £5. Ask for a different bag.', 'Поменяйтесь ролями. У тебя теперь £5. Закажи другую сумку и проверь сдачу.'))
+        add('challenge','Grammar game','Beat the seller','Bonus · 7 min',
+            reading('🧸 £7   ·   🐰 £5   ·   🐭 £2','Продавец путает цены. Исправь его и назови самый дешёвый подарок.',[
+                'Seller • The bear is cheaper than the rabbit. The mouse is the most expensive toy.',
+                'You • Wait! The bear is … The mouse is …'])
+            + ex_gaps(z,[('The bear is','more expensive','than the rabbit.','expensive'),('The mouse is the','cheapest','toy.','cheap'),('The rabbit is','cheaper','than the bear.','cheap'),('The bear is the','biggest','toy in my shop.','big'),('This is the','best','present for me.','good')])
+            + reveal('Check · Проверь себя',['more expensive · cheapest · cheaper · biggest · best'])
+            + rubric('b','Now you are the seller.', 'Нарисуй три игрушки и придумай цены. Скажи две правдивые фразы и одну неверную. Учитель ищет ошибку.'))
+        add('magic','Guessing game','My secret present','Bonus · 5 min',
+            reading('⭐ £1   ·   🍰 £4   ·   🧣 £9', 'Загадай подарок. Не показывай его. Отвечай только Yes или No.', [
+                'Is it cheaper than the cake? Is it the most expensive gift? Is it warm?',
+                'Now give two clues. Your teacher guesses. Swap. Can you guess in two questions?'])
+            + reveal('Three clues · Проверь себя', ['The cheapest → the star. More expensive than the star but cheaper than the scarf → the cake. The warmest → the scarf.']))
     extension = ('Which claim is least well supported? Suggest a second explanation and one way to test it.'
                  if advanced else 'Which detail matters most? Quote the line and explain your choice.')
     add('read', 'Reading', 'A closer look', mins(8, 3),
@@ -101,11 +261,14 @@ def build_one(block):
         + reading('Key', topic, [correct[0], correct[2]]) + '</details>'
         + rubric('b', 'Return to the opening question. Use two new words.', 'Снова ответьте на первый вопрос с двумя новыми словами.'))
     add('hw-prep', 'Homework', 'After class', '5 min' if starter else '15 min',
-        reading(title, topic, [homework])
+        reading(title, topic, [homework, focus])
+        + rubric('a','Next lesson, share your answer and ask one question.', 'Покажи работу на следующем занятии и задай вопрос.' if basic else '')
         + lines(ids, ['1…', '2…'] if starter else ['Opening…', 'Details…', 'Example…', 'Ending…'])
         + send_box())
     case = dict(bad=list(zip(wrong[:3], correct[:3])), ok=correct)
     add('games', 'Games', 'Play and review', 'Bonus', games_block(lid, words, case))
+    route = 'start bridge words lex listen read grammar lab voice fair discuss mission retry review talk shop challenge magic games hw-prep'.split()
+    secs.sort(key=lambda item:route.index(item[0][len(prefix)+1:]))
     data, html = lesson(meta, {}, secs, code + ' · Iris School', warm, [level, topic, meta['minutes']])
     return data, html, vocab_of(cards)
 
