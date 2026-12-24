@@ -25,6 +25,7 @@ def build_one(block, tag='next', date='2027-01-11'):
     starter = level == 'A0'
     basic = level.startswith('A')
     advanced = level == 'B2'
+    fair = owner == 'pelageya' and tag == 'next'
     first, second, *turns = script.split('|')
     topic, explanation, example = rule.split('|')
     mission, support, phrases = speaking.split('|')
@@ -101,7 +102,7 @@ def build_one(block, tag='next', date='2027-01-11'):
     add('grammar', 'Grammar', topic, mins(10, 4),
         reading('Notice', 'Чем отличаются две фразы?' if basic else 'Spot the change. Explain how it affects meaning.', [correct[0], correct[1]])
         + reading(topic, explanation, [example, focus])
-        + (reading('Запомни три шага', 'Выбери группу, найди признак и назови победителя.', ['£1, £4, £9 → cheap → The star is the cheapest.', 'Не добавляй most к слову с окончанием -est. Скажи the cheapest или the most expensive.', 'Что дороже торта? Что дороже всего? Задай оба вопроса продавцу.']) if owner == 'pelageya' else '')
+        + (reading('Запомни три шага', 'Выбери группу, найди признак и назови победителя.', ['£1, £4, £9 → cheap → The star is the cheapest.', 'Не добавляй most к слову с окончанием -est. Скажи the cheapest или the most expensive.', 'Что дороже торта? Что дороже всего? Задай оба вопроса продавцу.']) if fair else '')
         + rubric('a', 'Choose the form. Read the whole line aloud.', 'Выберите вариант и прочитайте фразу целиком.')
         + ex_select(ids, practice))
     def reveal(label, body):
@@ -128,7 +129,7 @@ def build_one(block, tag='next', date='2027-01-11'):
         + ('' if starter else rubric('b','Now write the words from memory.',lang('Вспомни слова без вариантов. Остальные строки можно оставить на повторение.',''))
            + ex_gaps(z,[(contexts[i].split('_')[0].strip(),words[i][0],contexts[i].split('_')[1].strip(),words[i][1]) for i in [4,1,3]]))
         + reading('Your turn',lang('Закрой слова. Учитель угадывает. Потом поменяйтесь ролями.', 'Describe a word without naming it. Swap and use the answer in a new sentence.'),
-                  ['Tea or coffee? • With milk?'] if starter else ['I wear it around my neck. What is it?', 'You can win it. What is it?', 'Now choose another word. Give two clues.'] if owner=='pelageya' else [contexts[0].replace('_',words[0][0]),contexts[2].replace('_',words[2][0])]))
+                  ['Tea or coffee? • With milk?'] if starter else ['I wear it around my neck. What is it?', 'You can win it. What is it?', 'Now choose another word. Give two clues.'] if fair else [contexts[0].replace('_',words[0][0]),contexts[2].replace('_',words[2][0])]))
     add('lab', 'Grammar practice', topic, mins(6,2),
         reading('Look again', lang('Найди отличие. Объясни выбор, затем открой подсказку.', 'Find the difference. Explain your choice before opening the hint.'), [correct[0], correct[1]])
         + reveal('Hint · Подсказка',[focus])
@@ -148,13 +149,13 @@ def build_one(block, tag='next', date='2027-01-11'):
         reading('Choose one', 'Ответь одним словом или фразой. Теперь спроси учителя.' if starter else lang('Выбери вопрос. Ответь, приведи пример и спроси And you?', 'Choose a question. Give an example, then invite a different view.'),
             [q1,q2,q3])
         + ('' if starter else reading('One more round',lang('Ещё вопросы на выбор.', 'Choose a different angle.'),
-             ['Who would you buy a present for?', 'Is the most expensive gift always the best?', 'What can you buy for £5 at this fair?'] if owner=='pelageya' else
+             ['Who would you buy a present for?', 'Is the most expensive gift always the best?', 'What can you buy for £5 at this fair?'] if fair else
              ['What about you?', 'What else do you need?', 'Can you show me another way?'] if basic else
              ['Whose perspective is missing?', 'What would be a convincing counterexample?', 'Which detail could you remove without changing your decision?'] if advanced else
              ['Which part of the story surprised you?', 'What would you ask '+first+'?', 'How would you change the ending?']))
         + ('' if starter else reading('Follow up',lang('Задай ещё один вопрос по ответу.', 'Summarise the answer before challenging it.'),
             ['Why? • Can you show me? • And you?' if basic else 'What evidence would reverse your position? • What assumption are we making?' if advanced else 'What happened next? • Could you give me an example? • Would that always work?'])))
-    if advanced:
+    if advanced and tag == 'next':
         add('panel','Debate cards','Who wins under your rule?', 'Bonus · 10 min',
             reading('Cross-examination','Choose three. Give a figure, a counterexample and one concession. Then defend the other side.',[
                 'Would you count someone who watched 39 minutes out of 40 as a failure?',
@@ -170,12 +171,12 @@ def build_one(block, tag='next', date='2027-01-11'):
         reading('A + B',lang('Ученик — A, учитель — B. По очереди посмотрите свою карточку и закройте её. Спросите друг друга о том, чего не знаете.', 'Work with a partner or your teacher. Read only your own card and close it. Ask for the missing information. On a shared screen, take turns looking away.'),[
             'Сделайте заказ и проверьте его.' if starter else lang('Договоритесь и повторите решение вслух.', 'Agree on one answer. Explain which detail from your partner changed your first idea.')])
         + reveal('A',[arole]) + reveal('B',[brole])
-        + (reveal('Проверка после покупки', ['A cake and a star cost £5. You have £1 left.','После замены торта на книгу проверь сдачу ещё раз.']) if owner == 'pelageya' else '')
+        + (reveal('Проверка после покупки', ['A cake and a star cost £5. You have £1 left.','После замены торта на книгу проверь сдачу ещё раз.']) if fair else '')
         + lines(z,[lang('Что мы решили…','We agreed that…')]))
     add('retry','Feedback','Try again',mins(7,3),
         reading('First attempt', lang('Повтори удачную реплику. Вместе с учителем исправь одну фразу.', 'First check that you understood each other. Quote one useful line, then repair one unclear sentence together.'),[cue,reply])
         + reading('New situation',lang('Поменяйтесь ролями. Сыграйте ещё раз без подсказок.', 'Swap roles. Hide your notes. Repeat the task with this change.'),[twist])
-        + (reveal('Сверь сдачу после диалога', ['A book and a star cost £4. You have £2 left.']) if owner == 'pelageya' else '')
+        + (reveal('Сверь сдачу после диалога', ['A book and a star cost £4. You have £2 left.']) if fair else '')
         + lines(z,[lang('Теперь я могу сказать…','My improved line…')])
         + rubric('c','Check',lang('Получилось спросить, понять ответ и ответить самому? Повтори трудную часть.', 'Award one point each for a real question, an accurate paraphrase and a clear outcome. Repeat any missing move.')))
     extension = ('Which claim is least well supported? Suggest a second explanation and one way to test it.'
