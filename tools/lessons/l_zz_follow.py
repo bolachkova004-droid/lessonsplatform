@@ -15,12 +15,12 @@ alexey|Wait at the _ for bus ten.|My train is at the train _.|One _ to London, p
 iola|May I _ your camera for a day?|Can you _ me your tripod?|You get your _ back after the loan.|Check the screen for _.|Please _ the camera by six.|The book was due yesterday. It is _.
 zakhar-mikhail|The latest _ puts Film A first.|A preference for familiar names may introduce _.|The home page gave the film more _.|The percentage who finish is the _.|The minimum qualifying score is the _.|A director who disputes the decision can file an _.""".splitlines())}
 
-def build_one(block):
+def build_one(block, tag='next', date='2027-01-11'):
     (head, warm, lexicon, script, heard, article, read, rule, drills,
      speaking, homework) = block.strip().splitlines()
     owner, code, level, title = head.split('|')
     lid = owner + '-next-'+code.lower()
-    prefix = 'next-' + owner
+    prefix = tag + '-' + owner
     ids = Ids(prefix)
     starter = level == 'A0'
     basic = level.startswith('A')
@@ -33,7 +33,7 @@ def build_one(block):
     cards = [(w, '', r, line.replace('_',w), '') for (w,r),line in zip(words,contexts)]
     meta = dict(id=lid, owner=owner, code=code, title=title, level=level,
                 category=title, minutes='90 min' if advanced else '60 min',
-                grammar=topic, date='2027-01-11', draft=False,
+                grammar=topic, date=date, draft=False,
                 hwSection=prefix + '-hw-prep',
                 gvp=dict(g=topic, v=', '.join(w for w, _ in words),
                          p='Sentence stress and rhythm in dialogue'))
