@@ -1,14 +1,17 @@
-"""🔁 Revision в каждом уроке: первым этапом урока — повторение пройденного материала самого ученика.
+"""🔁 Revision в каждом уроке: вспоминание пройденного в начале и возвращение к нему по ходу урока.
 
-Собирается при сборке (apply.py) из его прошлых уроков, ничего не нужно писать вручную:
-  a) слова — из карточек Vocabulary Bank прошлых уроков (перевод → английское слово);
-  b) грамматика — настоящие упражнения прошлых уроков (с проверкой и объяснением ошибок);
-  c) устно — вопросы по прошлым темам.
-Берутся 2 последних прошлых урока и один более ранний; выбор детерминированный (одинаковый на всех страницах).
-Повторный запуск заменяет раздел (метка: id «<урок>-revision»). Первый урок ученика и домашки не трогаются."""
+Собирается при сборке (apply.py) из прошлых уроков самого ученика. Принципы:
+  • сначала вспомнить по памяти, потом проверить (слова — вписать самому, без вариантов);
+  • разная давность: прошлый урок (больше всего), позапрошлый и один более ранний;
+  • старое используется в новом: после аудирования / чтения, в грамматике (сравнить две конструкции),
+    в говорении, в конце урока (по памяти) и через 2–3 дня дома.
+Повторный запуск заменяет всё добавленное. Первый урок ученика и домашки не трогаются; урок с norev=True тоже."""
 import html, json, random, re
 
-from kit import _ex, rubric, select, picker, phrases
+from kit import _ex, rubric, gap, picker, phrases, img
+from wordpics import PICS
+
+START, END = '<!--rvx-start-->', '<!--rvx-end-->'
 
 LABEL = 'Revision'
 GRAMMAR_LABELS = {'Grammar', 'Grammar Bank', 'Homework: grammar', 'Practice', 'Accuracy', 'Language focus', 'Teach', 'Test again', 'Homework: rule', 'Grammar practice'}
@@ -68,8 +71,78 @@ def _short(g):
     return g if len(g) <= 80 else g[:80].rsplit(' ', 1)[0] + '…'
 
 
+def _box(title, en, ru, extra=''):
+    return ('%s<div class="box think talk"><b>↻ %s</b><p>%s</p><span class="ru-line">%s</span>%s</div>%s\n'
+            % (START, title, en, ru, extra, END))
+
+
+def _field(fid, placeholder):
+    return '<input class="gap line" id="%s" placeholder="%s">' % (fid, html.escape(placeholder))
+
+
+def _recall(lid, n, word, ru):
+    """Картинка + перевод → вписать слово по памяти (первая буква — подсказка)."""
+    core = re.sub(r'^(to|a|an|the) ', '', word)
+    head = word[:len(word) - len(core)]
+    n[0] += 1
+    answers = [word] + ([core] if head else [])
+    return '%s %s → %s<i>(%s…)</i> %s' % (img(PICS.get(word, ''), 'pic-inline'), html.escape(ru), '', html.escape(head + core[0]),
+                                       gap('rvg-%s-%d' % (lid, n[0]), answers, 16))
+
+
+def _recycle(pane, lid, words, grammar_old, grammar_new):
+    """Возвращения к старому внутри урока. words — слова прошлых уроков, ещё не спрошенные в начале."""
+    secs = [(sid, label) for sid, label, _ in _sections(pane) if not sid.endswith('-revision')]
+
+    def pick(*labels):
+        for want in labels:
+            for sid, label in secs:
+                if label == want:
+                    return sid
+        return None
+
+    def put(sid, block):
+        nonlocal pane
+        if not sid:
+            return
+        a = pane.find('<section class="step" id="%s"' % sid)
+        b = pane.find('</section>', a)
+        if a >= 0 and b > a:
+            pane = pane[:b] + block + pane[b:]
+
+    chips = lambda ws: phrases(ws) if ws else ''
+    w1, w2 = words[:3], words[3:6] or words[:3]
+    if w1:
+        put(pick('Listening', 'Reading'), _box('Old words, new text',
+            'Close the text. Say what happened in three sentences. Use at least one of these words from past lessons.',
+            'Закройте текст и перескажите в трёх предложениях. Используйте хотя бы одно слово из прошлых уроков.', chips(w1)))
+    if grammar_old and grammar_new and grammar_old != grammar_new:
+        put(pick('Grammar', 'Grammar Bank', 'Language focus'), _box('Then and now',
+            'Last time: <b>%s</b>. Today: <b>%s</b>. Say one sentence with each about the same situation. How does the meaning change?'
+            % (html.escape(grammar_old), html.escape(grammar_new)),
+            'Одна ситуация — две фразы: с прошлой грамматикой и с сегодняшней. Чем отличается смысл?',
+            _field('rvx-%s-then' % lid, 'Then…') + _field('rvx-%s-now' % lid, 'Now…')))
+    if w2:
+        extra = chips(w2)
+        put(pick('Speaking', 'Discussion', 'Pair task'), _box('Bring it back',
+            'While you speak, use two of these words%s. Your teacher ticks each one.' % (' and one sentence with <b>%s</b>' % html.escape(grammar_old) if grammar_old else ''),
+            'Пока говорите, вставьте два слова из прошлых уроков%s. Преподаватель отмечает.' % (' и одну фразу с прошлой грамматикой' if grammar_old else ''), extra))
+    put(pick('Review', 'Reflection', 'Feedback', 'Homework'), _box('Before you go',
+        'Don’t look back. Write two new words from today, one older word and one sentence with today’s grammar. Then check.',
+        'Не подглядывая: два новых слова, одно старое и фраза с сегодняшней грамматикой. Потом проверьте.',
+        _field('rvx-%s-exit1' % lid, 'New words…') + _field('rvx-%s-exit2' % lid, 'An older word…') + _field('rvx-%s-exit3' % lid, 'My sentence…')))
+    hw = pick('Homework')
+    if hw:
+        put(hw, _box('In 2–3 days',
+            'Without opening the lesson, write three sentences with today’s new words. Then check the cards.',
+            'Через 2–3 дня, не открывая урок: три предложения с новыми словами. Потом проверьте по карточкам.',
+            _field('rvx-%s-later' % lid, 'Three sentences…')))
+    return pane
+
+
 def strip(s):
     """Убрать прежние разделы повторения (страница, список уроков)."""
+    s = re.sub(re.escape(START) + r'.*?' + re.escape(END) + r'\n?', '', s, flags=re.S)
     s = re.sub(r'<section class="step" id="[^"]+-revision" data-label="%s">.*?</section>\s*' % LABEL, '', s, flags=re.S)
     s = re.sub(r'<a href="#[^"]+-revision">%s</a>' % LABEL, '', s)
     m, data = _read(s, 'platform-data')
@@ -96,18 +169,21 @@ def add(s):
         cache = {}
         for k, (_, _, d) in enumerate(rows):
             prev = [r[2] for r in rows[:k]]
-            if not prev:
+            if not prev or d.get('norev'):
                 continue
             rnd = random.Random('iris-revision:' + d['id'])
             src = prev[-2:][::-1] + ([rnd.choice(prev[:-2])] if len(prev) > 2 else [])
-            words, items, titles = [], [], []
+            words, items, titles, spare = [], [], [], []
             for j, p in enumerate(src):
                 if p['id'] not in cache:
                     pos = _pane(s, p['id'])
                     cache[p['id']] = (_words(s[pos[0]:pos[1]]), _items(s[pos[0]:pos[1]])) if pos else ([], ([], []))
                 w, (pref, other) = cache[p['id']]
                 titles.append(p.get('title', ''))
-                words += rnd.sample(w, min(len(w), 2 if j < 2 else 1))
+                mixed = rnd.sample(w, len(w))
+                take = (3, 2, 2)[j]
+                words += mixed[:take]
+                spare += mixed[take:take + 2]
                 pool = pref or other
                 items += rnd.sample(pool, min(len(pool), 2 if j == 0 else 1))
             if not words and not items:
@@ -118,15 +194,9 @@ def add(s):
                     '<span class="ru-line">Перед новой темой — быстро повторим прошлые уроки. Если что-то забылось, это нормально: для этого и повторяем!</span></div>'
                     % '», «'.join(html.escape(t) for t in titles if t))
             letter = iter('abcd')
-            if len(words) >= 2:
-                pool_en = [w for w, _ in words]
-                its = []
-                for w, r in words[:5]:
-                    opts = [w] + rnd.sample([x for x in pool_en if x != w], min(2, len(pool_en) - 1))
-                    rnd.shuffle(opts)
-                    n[0] += 1
-                    its.append('%s → %s' % (html.escape(r), select('rv-%s-%d' % (lid, n[0]), w, opts)))
-                body += rubric(next(letter), 'Words from past lessons: choose the English word.', 'Слова прошлых уроков: выберите английское слово.') + _ex(its)
+            if words:
+                body += rubric(next(letter), 'Remember the words. Write them without looking back.', 'Вспомните слова и впишите сами, не подглядывая в прошлые уроки.') + _ex(
+                    [_recall(lid, n, w, r) for w, r in rnd.sample(words, len(words))])
             if items:
                 body += rubric(next(letter), 'Grammar from past lessons: do you still remember?', 'Грамматика прошлых уроков: помните?') + _ex([_renumber(li, 'rv-' + lid, n) for li in items[:4]])
             prompts = ['Name three words from «%s».' % titles[0], 'What happened in «%s»? Tell me in two sentences.' % titles[0]]
@@ -135,7 +205,7 @@ def add(s):
                 if g:
                     prompts.append('Make your own sentence: %s.' % g)
             body += rubric(next(letter), 'Say it! Answer your teacher.', 'Скажите вслух: ответьте преподавателю.') + picker(prompts) + phrases(['I remember…', "I've forgotten…", 'Last time we learned…'])
-            sec = ('<section class="step" id="%s" data-label="%s">\n    <div class="step-head"><h2>revision: last lessons</h2><span class="mins">7 min</span></div>\n    %s\n</section>\n'
+            sec = ('<section class="step" id="%s" data-label="%s">\n    <div class="step-head"><h2>revision: last lessons</h2><span class="mins">8 min</span></div>\n    %s\n</section>\n'
                    % (sid, LABEL, body))
             pos = _pane(s, lid)
             if not pos:
@@ -144,6 +214,11 @@ def add(s):
             i = pane.find('<main>')
             if i < 0:
                 continue
+            grammar_old = _short(src[0].get('grammar') or (src[0].get('gvp') or {}).get('g'))
+            grammar_new = _short(d.get('grammar') or (d.get('gvp') or {}).get('g'))
+            asked = {w for w, _ in words}
+            extra = [w for w, _ in spare if w not in asked] or [w for w, _ in words]
+            pane = _recycle(pane, lid, extra, grammar_old, grammar_new)
             pane = pane[:i + 6] + '\n' + sec + pane[i + 6:]
             pane = re.sub(r'(<nav class="lesson-nav">\s*)', lambda x: x.group(1) + '<a href="#%s">%s</a>' % (sid, LABEL), pane, count=1)
             s = s[:pos[0]] + pane + s[pos[1]:]

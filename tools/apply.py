@@ -246,6 +246,23 @@ def apply_fixes(s, fixes):
     return s, done
 
 
+AMERICAN = {'f': 'f3', 'm': 'm3', 'f2': 'f4', 'm2': 'm4'}
+
+
+def american(s):
+    """В data-lines аудирований заменить голоса на американские (af_heart, am_michael, af_bella, am_fenrir)."""
+    import html as H
+
+    def sub(m):
+        lines = json.loads(H.unescape(m.group(1)))
+        who = [w for w, _ in lines]
+        used = set(who)
+        # если в диалоге есть и f, и f3 — это два разных человека: не склеивать их в один голос
+        swap = {w: n for w, n in AMERICAN.items() if w in used and n not in used}
+        return 'data-lines="%s"' % H.escape(json.dumps([[swap.get(w, w), t] for w, t in lines], ensure_ascii=False), quote=True)
+    return re.sub(r'data-lines="([^"]*)"', sub, s)
+
+
 def light_privacy(s):
     """Личная страница ученика: только его запись доступа и его имя в меню (аудит, п. 5)."""
     owners = {d.get('owner') for d in read_json(s, 'platform-data')}
@@ -420,6 +437,10 @@ def main():
     advent = adventdata.payload()
     gpath = os.path.join(ROOT, 'tools', 'data', 'greetings.json')  # 🎂 личные поздравления, зашифрованы ключом ученика (tools/patches/birthday.js)
     greet = json.load(open(gpath)) if os.path.exists(gpath) else {'v': 1, 'g': {}}
+
+    # --- диалоги на слух — только живыми американскими голосами (просьба преподавателя, декабрь 2026) ---
+    for p in pages:
+        pages[p] = american(pages[p])
 
     # --- озвучка ---
     need = {}

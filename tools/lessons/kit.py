@@ -1,5 +1,6 @@
 """Конструктор уроков: те же блоки и та же разметка, что у уроков платформы.
 Урок = запись для списка уроков (DATA) + панель HTML. Всё текстовое экранируется здесь."""
+import sys
 import html, json, os, re, datetime, random
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -61,10 +62,15 @@ def phrases(items):
     return '<div class="phrases">%s</div>' % ''.join('<span>%s</span>' % e(x) for x in items)
 
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data'))
+from wordpics import PICS  # noqa: E402
+
+
 def bank(code, theme, cards):
     """cards: (word, definition, перевод, пример, emoji)"""
     out = []
     for w, d, r, ex, em in cards:
+        em = em if em and img(em) else PICS.get(w, em)  # нет эмодзи в уроке — берём из data/wordpics.py
         back = (e(d) + '<br>' if d else '') + ru(e(r)) + ('<i>%s</i>' % e(ex) if ex else '')
         out.append('<div class="flip-wrap"><button class="flip"><div class="flip-inner"><div class="flip-front">%s%s</div><div class="flip-back">%s</div></div></button>\n'
                    '        <div class="flip-tools">%s<button class="flip-save" type="button" data-flip-save="%s" data-term="%s" aria-label="Добавить %s в словарь">+ В мой словарь</button></div></div>'
@@ -260,6 +266,8 @@ def lesson(meta, owner_meta, sections_html, eyebrow, lead, tags, quote=None):
     d.update(meta)
     import practice  # 📚 «Grammar practice» после грамматики урока (темы — practice.LESSONS)
     sections_html = practice.inject(d['id'], sections_html)
+    import longer  # 🎧 вторая часть аудирования (2–3 минуты) для B1–B2
+    sections_html = longer.inject(d['id'], sections_html, sys.modules[__name__])
     d['sections'] = [{'id': sid, 'label': lab} for sid, lab, _ in sections_html]
     return d, pane(d['id'], eyebrow, d['title'], lead, tags, sections_html, quote)
 
