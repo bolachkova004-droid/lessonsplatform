@@ -2,13 +2,57 @@
 https://theshiftison.substack.com/p/emma-watson-the-graduate-and-the
 Полный формат kit.std. Текст для чтения и аудио написаны заново по фактам статьи, цитат нет."""
 from flex import *
+import article
+
+URL = 'https://theshiftison.substack.com/p/emma-watson-the-graduate-and-the'
+
+
+def p(phrase, meaning, ru_, example, emoji, before, answers, after):
+    return (phrase, meaning, ru_, example, emoji, (before, answers, after))
+
+
+ARTICLE = [
+    {'title': 'a new chapter', 'find': 'the beginning, about her studies and her break from acting.', 'find_ru': 'Прочитайте начало: об учёбе и перерыве в кино.',
+     'gist': [('What has she just completed?', ["a master's degree", 'a new film', 'a world tour']),
+              ('When did she leave acting for a while?', ['at a very successful moment', 'when nobody wanted to hire her', 'before her first film']),
+              ('What is she creating now?', ['an institute for storytelling', 'a fashion brand', 'a film studio'])],
+     'phrases': [
+         p('to open up', 'to talk honestly about your feelings', 'открыться, рассказать о чувствах', 'He rarely opens up about his family.', '🤝', 'After a cup of tea she began to', ['open up'], '.'),
+         p('at the height of', 'at the most successful moment of', 'на пике (чего-то)', 'She quit at the height of her career.', '🏔️', 'He left the team', ['at the height of'], 'his success.'),
+         p('to chart your own course', 'to decide your own way in life', 'идти своим путём', 'My sister wants to chart her own course.', '🧭', "I don't want to copy my parents; I want to", ['chart my own course'], '.'),
+         p('to come down to', 'to be, in the end, about one main thing', 'сводиться к', 'It all comes down to time.', '🎯', 'In the end, my choice', ['came down to', 'comes down to'], 'money.')],
+     'ask': [('Why can it be hard to stop when everything is going well?', 'It can be hard because…'), ('Have you ever charted your own course?', 'Yes, when I…'),
+             ('Is a second degree a good use of time for an adult?', 'For me, it comes down to…')]},
+    {'title': 'living or performing?', 'find': 'the part about her public image, social media and ageing.', 'find_ru': 'Прочитайте о публичном образе, соцсетях и возрасте.',
+     'gist': [('What became heavy for her?', ['her public image', 'her university books', 'her old friends']),
+              ('What worries her about social media?', ['People perform their lives instead of living them.', 'It is too expensive.', 'Nobody reads long posts.']),
+              ('What does she value about the way she looks?', ['looking like herself', 'looking younger than everyone', 'following every trend'])],
+     'phrases': [
+         p('to put someone in a box', 'to give someone one simple label', 'загонять в рамки', "Don't put me in a box.", '📦', "People love to", ['put us in a box', 'put me in a box', 'put people in a box'], ': «the quiet one», «the funny one».'),
+         p('in the moment', 'paying attention to what is happening now', 'здесь и сейчас', 'Put your phone away and be in the moment.', '⏳', "When I dance, I'm completely", ['in the moment'], '.'),
+         p('front and center', 'in the most noticeable place', 'на самом виду, в центре внимания', 'His photo was front and center.', '🔦', 'The new book was', ['front and center'], 'in the shop window.'),
+         p('in the first place', 'at the very beginning; at all', 'изначально, вообще', "Why did we go there in the first place?", '🔙', "Why did you post it", ['in the first place'], '?')],
+     'ask': [('What box do people sometimes put you in?', 'People often think I am…'), ('When is it easy for you to be in the moment?', "I'm in the moment when…"),
+             ('Is it possible to post and really live at the same time?', 'I think… because…')]},
+    {'title': 'being seen', 'find': 'the end, about being witnessed, trust and her plans.', 'find_ru': 'Прочитайте конец: о том, чтобы тебя видели, о доверии и планах.',
+     'gist': [('What is better for her than being consumed?', ['being truly seen', 'being very popular', 'being completely alone']),
+              ('What does a strong community need?', ['trust', 'fame', 'competition']),
+              ('How does she see her graduation?', ['as a beginning', 'as the end of learning', 'as a mistake'])],
+     'phrases': [
+         p('to move on', 'to leave something behind and start the next thing', 'двигаться дальше', "It was a hard year, but I've moved on.", '🚶', "She lost that job, but she quickly", ['moved on'], '.'),
+         p('all along', 'from the beginning, the whole time', 'всё это время', 'You knew it all along!', '🕰️', 'The answer was in front of me', ['all along'], '.'),
+         p('to look forward to', 'to feel happy about something in the future', 'ждать с нетерпением', "I'm looking forward to the holidays.", '🎈', "I'm really", ['looking forward to'], 'seeing you.'),
+         p('to put your name to', 'to support something openly as yours', 'поставить своё имя, поддержать открыто', "I won't put my name to that.", '✍️', 'She only wants to', ['put her name to'], 'projects she believes in.')],
+     'ask': [('Who really sees you, not only your photos?', 'My… really sees me because…'), ('What are you looking forward to?', "I'm looking forward to…"),
+             ('Would you put your name to an idea that is unpopular?', 'I would if…')]},
+]
 
 
 PHOTOS = {  # раздел: (номер фото, подпись-задание с relative clauses)
     'lead': (4, 'A woman who has been famous since childhood. What do you think she is like?'),
     'listen1': (5, 'What is she thinking about? Guess before you listen.'),
     'guess': (6, 'Describe the things: a bag which… · shoes that… · Who is the woman whose things are here?'),
-    'read': (1, 'She is someone who has turned away from the camera. Why might a person do that?'),
+    'art2': (1, 'She is someone who has turned away from the camera. Why might a person do that?'),
     'speaking': (2, 'This is a moment which nobody needs to post. What moments do you keep for yourself?'),
     'writing': (3, 'Find a quiet place where you can write.'),
 }
@@ -22,6 +66,13 @@ def figure(n, caption):
 
 def build():
     meta, pane, vocab = _lesson()
+    parts, hw = article.parts('yk3c', '3C', URL, 'The Shift', ARTICLE)
+    order = 'lead art1 art2 art3 vocab listen1 grammar practice guess speaking mix pron writing check hw-prep hw-grammar hw-phrases games'.split()
+    keys = [x['id'][len('yk3c-'):] if x['id'].startswith('yk3c-') else x['id'] for x in meta['sections']]
+    meta, pane = article.rebuild(meta, pane, 'yk3c', order, parts + [hw], drop=('read',))
+    for part in ARTICLE:
+        vocab.update({w: {'ru': r, 'example': ex} for w, _, r, ex, _, _ in part['phrases']})
+    meta['minutes'] = '2 занятия по 60 минут'
     for key, (n, caption) in PHOTOS.items():
         start = pane.index('<section class="step" id="yk3c-%s"' % key)
         at = pane.index('</span></div>', start) + len('</span></div>')  # под заголовком раздела

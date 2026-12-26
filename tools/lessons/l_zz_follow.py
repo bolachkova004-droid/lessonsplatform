@@ -57,9 +57,8 @@ def std_format(secs, prefix, topic, level, words, contexts, practice, correct, w
                               + rubric('c', 'Put the words in order.', 'Соберите предложения.')
                               + ex_order(ids, [(c.split()[1::2] + c.split()[0::2], c) for c in correct[:2]]) + send_box())
         if key in rename:
+            html = html.replace('data-label="%s"' % e(label), 'data-label="%s"' % rename[key], 1)
             label = rename[key]
-            if key != 'hw-prep':
-                html = re.sub(r'(<section[^>]*>\s*<div[^>]*>\s*<span[^>]*>)[^<]*', lambda m: m.group(1) + label, html, count=1)
         secs[n] = (sid, label, html)
 
     def new(key, label, heading, duration, body):
