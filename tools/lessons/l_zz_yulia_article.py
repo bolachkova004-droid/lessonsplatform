@@ -4,8 +4,33 @@ https://theshiftison.substack.com/p/emma-watson-the-graduate-and-the
 from flex import *
 
 
+PHOTOS = {  # раздел: (номер фото, подпись-задание с relative clauses)
+    'lead': (4, 'A woman who has been famous since childhood. What do you think she is like?'),
+    'listen1': (5, 'What is she thinking about? Guess before you listen.'),
+    'guess': (6, 'Describe the things: a bag which… · shoes that… · Who is the woman whose things are here?'),
+    'read': (1, 'She is someone who has turned away from the camera. Why might a person do that?'),
+    'speaking': (2, 'This is a moment which nobody needs to post. What moments do you keep for yourself?'),
+    'writing': (3, 'Find a quiet place where you can write.'),
+}
+
+
+def figure(n, caption):
+    return ('<figure style="margin:14px auto;max-width:520px;text-align:center">'
+            '<img src="img/yulia-3c-%d.jpg" alt="" loading="lazy" decoding="async" style="display:block;width:100%%;height:auto;max-height:560px;object-fit:contain;border-radius:14px">'
+            '<figcaption style="margin-top:8px">%s</figcaption></figure>' % (n, caption))
+
+
 def build():
-    return [std({
+    meta, pane, vocab = _lesson()
+    for key, (n, caption) in PHOTOS.items():
+        start = pane.index('<section class="step" id="yk3c-%s"' % key)
+        at = pane.index('</span></div>', start) + len('</span></div>')  # под заголовком раздела
+        pane = pane[:at] + '\n    ' + figure(n, caption) + pane[at:]
+    return [(meta, pane, vocab)]
+
+
+def _lesson():
+    return std({
         'id': 'yulia-k-next-3c', 'prefix': 'yk3c', 'owner': 'yulia-k', 'code': '3C', 'title': 'Seen, Not Consumed', 'level': 'B1',
         'category': 'Fame & second acts', 'minutes': '90 min', 'date': '2027-01-18',
         'grammar': 'relative clauses: who, which, that, where, whose',
@@ -162,4 +187,4 @@ def build():
         'case': {'bad': [('She is an actress which writes.', 'She is an actress who writes.'), ('I like people who they try.', 'I like people who try.'),
                          ('This is the city which I was born.', 'This is the city where I was born.')],
                  'ok': ['A performer is someone who entertains.', 'Oxford is where she studied.', 'He is a man whose face we know.', 'I kept a journal which helped me.']},
-    })]
+    })
