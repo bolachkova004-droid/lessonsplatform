@@ -274,15 +274,20 @@ def build_one(block, tag='next', date='2027-01-11'):
         + send_box())
     case = dict(bad=list(zip(wrong[:3], correct[:3])), ok=correct)
     add('games', 'Games', 'Play and review', 'Bonus', games_block(lid, words, case))
-    std_format(secs, prefix, topic, level, words, contexts, practice, correct, wrong, model, explanation, starter, basic, lang)
-    route = ('start bridge listen words lex grammar lab read mix voice fair discuss mission shop challenge magic '
-             'talk retry panel writing review hw-words hw-prep games').split()
-    secs.sort(key=lambda item:route.index(item[0][len(prefix)+1:]))
-    plan = [(EMOJI.get(lab, '⭐'), re.search(r'<h2>(.*?)</h2>', body).group(1)) for _, lab, body in secs
-            if not lab.startswith('Homework') and lab != 'Games']
-    secs[0] = (secs[0][0], secs[0][1], secs[0][2].replace('@ROUTE@', flex.route(plan)))
-    if not starter:
-        meta['minutes'] = '90 min' if advanced else '75–90 min'
+    if owner == 'olya':  # урок уже почти пройден — оставлен как был, без перестройки
+        meta['hwSection'] = prefix + '-hw-prep'
+        old = 'start bridge words lex listen read grammar lab voice fair discuss mission retry review panel talk shop challenge magic games hw-prep'.split()
+        secs.sort(key=lambda item:old.index(item[0][len(prefix)+1:]))
+    else:
+        std_format(secs, prefix, topic, level, words, contexts, practice, correct, wrong, model, explanation, starter, basic, lang)
+        route = ('start bridge listen words lex grammar lab read mix voice fair discuss mission shop challenge magic '
+                 'talk retry panel writing review hw-words hw-prep games').split()
+        secs.sort(key=lambda item:route.index(item[0][len(prefix)+1:]))
+        plan = [(EMOJI.get(lab, '⭐'), re.search(r'<h2>(.*?)</h2>', body).group(1)) for _, lab, body in secs
+                if not lab.startswith('Homework') and lab != 'Games']
+        secs[0] = (secs[0][0], secs[0][1], secs[0][2].replace('@ROUTE@', flex.route(plan)))
+        if not starter:
+            meta['minutes'] = '90 min' if advanced else '75–90 min'
     data, html = lesson(meta, {}, secs, code + ' · Iris School', warm, [level, topic, meta['minutes']])
     return data, html, vocab_of(cards)
 
