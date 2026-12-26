@@ -659,6 +659,7 @@ LESSONS = {
     'efim-2': ['comparatives_A'], 'efim-3': ['pp_ever'], 'efim-4': ['rules_A'], 'vladimir-2': ['past_irregular'], 'vladimir-3': ['going_to'], 'vladimir-4': ['comparatives_A'],
     'sasha-4': ['will_going'], 'sasha-5': ['obligation_B1'], 'vika-6': ['who_questions'], 'vika-7': ['should_A'], 'mussa-2': ['cafe'], 'mussa-3': ['directions'],
     'yulia-k-4': ['reported_B1'], 'yulia-k-5': ['passive_B1'], 'yulia-k-6': ['second_cond'], 'ekaterina-4': ['obligation_B1'], 'ekaterina-5': ['relative_B1'], 'ekaterina-6': ['reported_B1'],
+    'yulia-k-next-3c': ['relative_B1'],
     'olya-b1-4': ['first_cond'], 'olya-b1-5': ['deduction'], 'sasha-b1-4': ['used_to'], 'sasha-b1-5': ['passive_B1'], 'iola-5': ['ing_to_B1'], 'iola-6': ['pp_simple_cont'],
     'milana-5': ['passive_B1'], 'milana-6': ['ed_ing'], 'marina-5': ['ppc'], 'marina-6': ['past_cont'], 'ksenia-5': ['obligation_B1'], 'ksenia-6': ['comparatives_B1'],
     'pasha-5': ['relative_B2'], 'pasha-6': ['passive_B2'], 'zakhar-mikhail-5': ['get_used_to'], 'zakhar-mikhail-6': ['relative_B2'],
