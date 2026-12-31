@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools', 'voice'))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'data'))
 import harvest, packs as packdata, advent as adventdata, students as studentdata  # noqa: E402
 
-PATCH_ORDER = ['explain.js', 'review.js', 'goal.js', 'ipa.js', 'offline.js', 'advent.js', 'nystickers.js', 'nygames.js', 'birthday.js']
+PATCH_ORDER = ['explain.js', 'review.js', 'goal.js', 'ipa.js', 'offline.js', 'advent.js', 'nystickers.js', 'nygames.js', 'birthday.js', 'firwick.js']
 CSS_ORDER = ['patch.css', 'advent.css', 'nygames.css', 'birthday.css']
 EARLY_ORDER = ['early/box-client.js']          # сразу после библиотеки MQTT, до основного скрипта
 EARLY_START, EARLY_END = '<!--iris-early:start-->', '<!--iris-early:end-->'
